@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GZW Loot Guide</title>
+<style>body{background:#101512;color:#e3e8df;font:16px system-ui;max-width:850px;margin:auto;padding:24px}h1{color:#b6c58d}input,select{background:#222b23;color:white;padding:12px;border:1px solid #68735d;border-radius:8px}article{background:#1b231d;padding:18px;margin:12px 0;border-radius:8px}small{color:#aab5a8}.keep{color:#b9e88e}.sell{color:#f5c27b}</style>
+<h1>GZW LOOT GUIDE</h1><p>Sell, keep or check before you leave the raid.</p><input id="q" placeholder="Search items…"><select id="filter"><option value="">All items</option><option>KEEP</option><option>SELL</option><option>CHECK</option></select><p><small>Starter guide only. Game updates may change requirements. Verify items before selling.</small></p><main id="items"></main>
+<script>
+const data=[
+["Flash Drive","CHECK","Potential quest use; verify current tasks before selling."],
+["Bolts","CHECK","Check current crafting and quest requirements."],
+["Bandage","KEEP","Useful for treating bleeding in raids."],
+["Surgical Kit","KEEP","Useful medical equipment; retain a reserve."],
+["Water","KEEP","Useful for hydration."],
+["Food","KEEP","Useful for energy during raids."],
+["Ammunition","CHECK","Keep compatible ammunition for your weapons."],
+["Damaged equipment","SELL","Consider selling if repair is uneconomical and it is not needed."]
+];
+function render(){const q=document.querySelector('#q').value.toLowerCase(), f=document.querySelector('#filter').value;document.querySelector('#items').replaceChildren();data.filter(x=>x[0].toLowerCase().includes(q)&&(!f||x[1]===f)).forEach(x=>{const a=document.createElement('article');const h=document.createElement('h2');h.textContent=x[0];const b=document.createElement('strong');b.textContent=x[1];b.className=x[1].toLowerCase();const p=document.createElement('p');p.textContent=x[2];a.append(h,b,p);document.querySelector('#items').append(a)});if(!document.querySelector('#items').children.length)document.querySelector('#items').textContent='No matching items.'}document.querySelector('#q').oninput=render;document.querySelector('#filter').onchange=render;render();
+</script></html>
