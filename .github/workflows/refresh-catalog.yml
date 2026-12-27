@@ -1,0 +1,25 @@
+name: Refresh GZW catalog
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and validate complete catalog
+        run: |
+          curl -fsSL --retry 3 https://gzwitems.com/api/items -o catalog.json.tmp
+          node -e "const fs=require('fs');const d=JSON.parse(fs.readFileSync('catalog.json.tmp'));if(!Array.isArray(d.items)||d.items.length<900||!d.items.every(x=>typeof x.name==='string'))throw Error('Incomplete catalog');fs.renameSync('catalog.json.tmp','catalog.json');console.log(d.items.length+' items');"
+      - name: Commit snapshot
+        run: |
+          if ! git diff --quiet -- catalog.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add catalog.json
+            git commit -m "Refresh complete GZW catalog"
+            git push
+          fi
