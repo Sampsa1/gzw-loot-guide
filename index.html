@@ -59,4 +59,37 @@ draw=function(){baseDraw();for(const a of out.querySelectorAll('article')){const
 langButton.onclick=()=>{lang=lang==='fi'?'en':'fi';localStorage.setItem('gzwLang',lang);const v=mode.value;translateUI();mode.value=v;draw();};mode.onchange=reset;translateUI();draw();const polishedDraw=draw;
 draw=function(){polishedDraw();for(const a of out.querySelectorAll('article')){if(!a.querySelector('img')){const icon=document.createElement('span');icon.className='item-icon';icon.setAttribute('aria-hidden','true');icon.textContent='◇';a.prepend(icon);}}};
 reset();
+
+const keyPlaces={
+'YBL-1 Bedroom Key':['YBL-1','Makuuhuone'],
+'YBL-1 Office 02 Key':['YBL-1','Toimisto 02'],
+'YBL-1 Maintenance Door Key':['YBL-1','Huolto-ovi'],
+'YBL-1 Weapon Storage Key':['YBL-1','Asevarasto'],
+'HP Weapon Storage Key':["Hunter’s Paradise",'Asevarasto'],
+'Hunter’s Paradise Weapon Storage Key':["Hunter’s Paradise",'Asevarasto'],
+'Ban Pa Fishing Hut Key':['Ban Pa','Kalastajan mökki'],
+'Ban Pa Warehouse Key':['Ban Pa','Varasto'],
+'Tiger Bay Pier Key':['Tiger Bay','Laiturin varastohuone'],
+'Pier Storage Key':['Tiger Bay','Laiturin varastohuone'],
+'UNLRA HQ Lab Key':['Tiger Bay','UNLRA HQ:n laboratorio'],
+'UNLRA Quarantine Key':['Tiger Bay','UNLRA:n karanteenitila'],
+'UNLRA Medical Container Key':['Tiger Bay','UNLRA:n lääkintäkontti'],
+'Villa Elena Garage Key':['Midnight Sapphire','Villa Elenan autotalli'],
+'Villa Katherine Key':['Midnight Sapphire','Villa Katherine'],
+'Villa Anna Jana Key':['Midnight Sapphire','Villa Anna Jana'],
+'Villa Luisa Key':['Midnight Sapphire','Villa Luisa'],
+'Sawmill Office Key':['Sawmill','Toimisto'],
+'Sawmill Office Storage Room Key':['Sawmill','Toimiston varastohuone']
+};
+const places=[
+['YBL-1',/^YBL/i],['Tiger Bay',/^(TB |TBC |TBO )/i],['Fort Narith',/^(FN |A\d{3}|C\d{3})/i],["Hunter’s Paradise",/^(HP )/i],['Ban Pa',/^BP /i],['Midnight Sapphire',/^(MS|Villa |Golf Club)/i],['Sawmill',/^SM /i],['Blue Lagoon',/^BL /i],['Kiu Vongsa',/^KV /i],['Nam Thaven',/^NT /i],['Pha Lang',/^PL /i]
+];
+const locationDraw=draw;
+draw=function(){locationDraw();for(const a of out.querySelectorAll('article')){const name=a.querySelector('h2')?.textContent;if(!name)continue;const item=catalog.find(x=>x.name===name);if(!item)continue;const key=/\b(key|keycard|key card)\b/i.test(name)||/key/i.test(item.category||'');if(!key)continue;const knownPlace=keyPlaces[name];const area=knownPlace?.[0]||places.find(p=>p[1].test(name))?.[0];const info=document.createElement('p');info.style.cssText='grid-column:1/-1;color:#d4bd87;font-size:12px;margin:6px 0';
+const en=lang==='en';info.textContent=(en?'Map: ':'Kartta: ')+(area|| (en?'Not verified':'Ei varmistettu'))+(knownPlace?' · '+(en?name.replace(/ key(card)?$/i,''):knownPlace[1]):'');
+const purpose=document.createElement('p');purpose.style.cssText='grid-column:1/-1;color:#b5b7a5;font-size:12px;margin:2px 0';
+purpose.textContent=en?'Use: locked door or storage. Check tracker for exact location.':'Käyttö: lukittu ovi tai varasto. Tarkka sijainti avainkartasta.';
+const link=document.createElement('a');link.href='https://gzwtacmap.com/maps/ybl-1/keys';link.target='_blank';link.rel='noopener';link.textContent=en?'Key tracker / map':'Avainkartta / tarkka sijainti';purpose.append(' · ',link);a.append(info,purpose);
+}document.querySelectorAll('article p').forEach(p=>{p.textContent=p.textContent.replace('Hinta/slot','Hinta / reppuruutu');});};
+reset();
 </script></html>
