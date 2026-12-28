@@ -19,7 +19,7 @@ const fs=require('node:fs');
   for(let i=0;i<urls.length;i+=12){
    await Promise.all(urls.slice(i,i+12).map(async([url,names])=>{
     try{
-     const response=await page.request.get(url,{timeout:10000});
+     const response=await page.request.get(new URL(url,page.url()).href,{timeout:10000});
      const type=response.headers()['content-type']||'';
      if(response.ok()&&type.startsWith('image/'))checked++;
      else if([404,410].includes(response.status())||(response.ok()&&!type.startsWith('image/')))broken.push({names,url,status:response.status(),type});
