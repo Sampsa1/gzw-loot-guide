@@ -1,0 +1,74 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const browser = await chromium.launch();
+  const base = process.env.BASE_URL || 'http://127.0.0.1:4173';
+  async function ready(page) {
+    await page.goto(base);
+    await page.waitForFunction(() => /expanded database|laaja tietokanta/.test(document.querySelector('#count + p').textContent));
+    assert.match(await page.locator('#count + p').innerText(), /1[,.]?0\d{2,}|9\d{2}/);
+  }
+  async function suite(viewport) {
+    const context = await browser.newContext({viewport});
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await ready(page);
+    const cards = page.locator('#items article');
+    assert.equal(await cards.count(), 48);
+    const first = await cards.first().locator('h2').innerText();
+    await page.locator('#next').click();
+    assert.notEqual(await cards.first().locator('h2').innerText(), first);
+    await page.locator('#prev').click();
+    assert.equal(await cards.first().locator('h2').innerText(), first);
+
+    await page.locator('#q').fill('Graphics Card');
+    assert.equal(await cards.count(), 1);
+    assert.equal(await cards.first().locator('h2').innerText(), 'Graphics Card');
+    await cards.first().click();
+    const dialog = page.locator('dialog');
+    assert.equal(await dialog.isVisible(), true);
+    assert.match(await dialog.innerText(), /Graphics Card/);
+    await page.keyboard.press('Escape');
+    assert.equal(await dialog.isVisible(), false);
+
+    await cards.first().locator('.favorite-star').click();
+    await page.locator('#clearSearch').click();
+    await page.locator('#favorites').click();
+    assert.equal(await cards.count(), 1);
+    assert.equal(await cards.first().locator('h2').innerText(), 'Graphics Card');
+    await page.reload();
+    await ready(page);
+    await page.locator('#favorites').click();
+    assert.equal(await cards.count(), 1);
+    await page.locator('#favorites').click();
+    await page.locator('#q').fill('no-such-item-zzzz');
+    assert.equal(await cards.count(), 0);
+    await page.locator('#clearSearch').click();
+
+    await page.getByRole('button', {name:'Tehtävätavarat'}).click();
+    assert.ok(await cards.count() > 0);
+    assert.equal(await cards.first().locator('.quest-line').count(), 2);
+    await page.getByRole('button', {name:'Tehtävätavarat'}).click();
+    await page.locator('#filter').selectOption('hideout');
+    assert.ok(await cards.count() > 0);
+    await page.locator('#filter').selectOption('');
+    await page.locator('#sort').selectOption('price');
+    const prices = await cards.locator('.price').allTextContents();
+    assert.ok(prices.length > 1);
+    await page.getByRole('button', {name:'English'}).click();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    assert.match(await page.locator('#q').getAttribute('placeholder'), /Search/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'Horizontal overflow');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  try {
+    await suite({width:1280,height:800});
+    await suite({width:390,height:844});
+    console.log('Desktop and mobile Chromium tests passed.');
+  } finally {
+    await browser.close();
+  }
+})().catch(e => { console.error(e); process.exitCode = 1; });
