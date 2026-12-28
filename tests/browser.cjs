@@ -16,7 +16,25 @@ const assert = require('node:assert/strict');
     page.on('pageerror', e => errors.push(e.message));
     await ready(page);
     const cards = page.locator('#items article');
+    const theme = page.getByRole('button',{name:'☀ Vaalea teema'});
+    await theme.click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+    await page.reload();
+    await ready(page);
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+    await page.getByRole('button',{name:'☾ Tumma teema'}).click();
     assert.equal(await cards.count(), 48);
+    const seen=new Set(), broken=[];
+    for(let n=0;n<100;n++){
+      const records=await cards.evaluateAll(nodes=>nodes.map(a=>({name:a.querySelector('h2').textContent,price:!!a.querySelector('.price'),img:a.querySelector('img')?.src||null})));
+      for(const x of records){assert.ok(!seen.has(x.name),`Duplicate: ${x.name}`);seen.add(x.name);assert.ok(x.name.trim());}
+      if(await page.locator('#next').isDisabled())break;
+      await page.locator('#next').click();
+    }
+    assert.ok(seen.size>=900,`Only ${seen.size} items audited`);
+    await page.locator('#prev').click();
+    while(!(await page.locator('#prev').isDisabled()))await page.locator('#prev').click();
+    console.log(`Audited ${seen.size} catalog items (${viewport.width}px)`);
     const first = await cards.first().locator('h2').innerText();
     await page.locator('#next').click();
     assert.notEqual(await cards.first().locator('h2').innerText(), first);
