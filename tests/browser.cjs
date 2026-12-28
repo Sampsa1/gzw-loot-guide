@@ -88,6 +88,7 @@ const assert = require('node:assert/strict');
     assert.equal(await wood.count(), 1);
     assert.match(await wood.innerText(), /Hideout total: 7/);
     const progress = wood.locator('.progress-button');
+    assert.equal(await progress.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>=92&&r.height<48&&getComputedStyle(e).whiteSpace==='nowrap';}),true,'Progress button must fit on one line');
     await progress.click();
     assert.equal(await wood.locator('strong').innerText(), 'MARKED COMPLETE');
     await page.reload();
