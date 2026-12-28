@@ -23,3 +23,16 @@ jobs:
       - run: node tests/browser.cjs
         env:
           BASE_URL: http://127.0.0.1:4173
+
+      - name: Audit every catalog item
+        if: always()
+        run: node tests/catalog-audit.cjs
+        env:
+          BASE_URL: http://127.0.0.1:4173
+      - name: Upload catalog audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-audit
+          path: audit/catalog-audit.json
+          if-no-files-found: warn
