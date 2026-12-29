@@ -16,8 +16,8 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: npm install --no-save playwright
@@ -47,8 +47,8 @@ jobs:
                 if(!p||p.x!==xy[0]||p.y!==xy[1])throw Error('Incorrect label '+name);
               }
               await page.screenshot({path:'map-desktop.png',fullPage:true});
-              await dialog.getByRole('button',{name:'+'}).click();
-              await dialog.getByRole('button',{name:'+'}).click();
+              await dialog.getByRole('button',{name:'+',exact:true}).click();
+              await dialog.getByRole('button',{name:'+',exact:true}).click();
               if(await dialog.locator('.loot-map-places').isVisible())throw Error('Labels should hide at zoom 4');
               await page.screenshot({path:'map-zoom.png',fullPage:true});
               await dialog.getByRole('button',{name:/Palauta|Reset/}).click();
@@ -66,7 +66,7 @@ jobs:
             }finally{await browser.close();}
           })().catch(e=>{console.error(e);process.exit(1);});
           NODE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: map-browser-screenshots
