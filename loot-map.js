@@ -18,7 +18,7 @@ function openLootMap(item){
  for(let y=115;y<=170;y+=10){svg.append(el("line",{x1:110,x2:220,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:111,y:y-1,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=285-y;svg.append(t);}
  const status=document.createElement("p");status.className="loot-map-item-source";
  const placeLayer=el("g",{"aria-hidden":"true","pointer-events":"none"});svg.append(placeLayer);
- const places=[{name:"Ground Zero",x:149,y:141},{name:"Ban Pa",x:198,y:145},{name:"YBL-1",x:160,y:120},{name:"Fort Narith",x:142,y:131}];
+ const places=[{name:"Kiu Vongsa",x:141,y:121},{name:"Nam Thaven",x:171,y:167},{name:"Pha Lang",x:202,y:123},{name:"Sawmill",x:139,y:141},{name:"Hunter’s Paradise",x:159,y:117},{name:"Ban Pa",x:205,y:148},{name:"Pha Lang Airfield",x:182,y:127},{name:"YBL-1",x:143,y:163},{name:"Blue Lagoon",x:203,y:168},{name:"Midnight Sapphire",x:171,y:119},{name:"Fort Narith",x:143,y:156},{name:"Tiger Bay",x:198,y:155},{name:"Ground Zero",x:150,y:145}];
  for(const p of places){const t=el("text",{x:p.x,y:p.y,"text-anchor":"middle",class:"loot-map-place"});t.textContent=p.name;placeLayer.append(t);}
  const markerLayer=el("g",{});svg.append(markerLayer);
  let adding=false, requestId=0;
