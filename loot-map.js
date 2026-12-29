@@ -12,13 +12,16 @@ function openLootMap(item){
  const width=()=>110/zoom,height=()=>55/zoom;
  const visibleMarkers=[];
  function clamp(){cx=Math.max(110+width()/2,Math.min(220-width()/2,cx));cy=Math.max(115+height()/2,Math.min(170-height()/2,cy));}
- function render(){clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);for(const m of visibleMarkers){m.node.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${1/zoom})`);}if(typeof updateDraft==="function")updateDraft();}
+ function render(){clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);for(const m of visibleMarkers){m.node.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${1/zoom})`);}if(typeof updateDraft==="function")updateDraft();const labels=svg.querySelector(".loot-map-places");if(labels)labels.style.display=zoom>=4?"none":"";}
  function el(tag,attrs){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;}
  for(let x=110;x<=215;x+=10){svg.append(el("line",{x1:x,x2:x,y1:115,y2:170,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:x+2,y:118,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=x;svg.append(t);}
  for(let y=115;y<=170;y+=10){svg.append(el("line",{x1:110,x2:220,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:111,y:y-1,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=285-y;svg.append(t);}
  const status=document.createElement("p");status.className="loot-map-item-source";
- const placeLayer=el("g",{"aria-hidden":"true","pointer-events":"none"});svg.append(placeLayer);
- // Unverified place labels are omitted until their exact positions are confirmed.
+ const placeLayer=el("g",{class:"loot-map-places","aria-hidden":"true","pointer-events":"none"});svg.append(placeLayer);
+ // Community grid-cell references, centered in each cell. Ground Zero is omitted until sourced.
+ const places=[["Kiu Vongsa",141,164],["Nam Thaven",171,118],["Pha Lang",202,162],["Sawmill",139,144],["Hunter’s Paradise",159,168],["Ban Pa",205,137],["Pha Lang Airfield",182,158],["YBL-1",143,122],["Blue Lagoon",203,117],["Midnight Sapphire",171,166],["Fort Narith",143,129],["Tiger Bay",198,130]];
+ for(const [name,x,y] of places){const t=el("text",{x:x+.5,y:285-(y+.5),"text-anchor":"middle",class:"loot-map-place"});t.textContent=name;placeLayer.append(t);}
+
  const markerLayer=el("g",{});svg.append(markerLayer);
  let adding=false, requestId=0;
  const api="https://qvrbpziwqbuquuegrdbs.supabase.co/rest/v1/loot_reports";
