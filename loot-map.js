@@ -10,8 +10,9 @@ function openLootMap(item){
  const terrain=document.createElementNS(ns,"image");terrain.setAttribute("href","lamang-05-terrain.webp?v=f37851f5");terrain.setAttribute("x","110");terrain.setAttribute("y","115");terrain.setAttribute("width","110");terrain.setAttribute("height","55");terrain.setAttribute("preserveAspectRatio","xMidYMid meet");terrain.classList.add("loot-map-terrain");terrain.addEventListener("error",()=>{terrain.remove();frame.classList.add("terrain-unavailable");note.textContent=tr("Maastokuva ei latautunut. Alla on vain koordinaattiruudukko – avaa vertailukartta sivun alareunasta.","Terrain image failed to load. Only the coordinate grid is shown; open the comparison map below.");});svg.append(terrain);
  let cx=165,cy=142.5,zoom=1;
  const width=()=>110/zoom,height=()=>55/zoom;
+ const visibleMarkers=[];
  function clamp(){cx=Math.max(110+width()/2,Math.min(220-width()/2,cx));cy=Math.max(115+height()/2,Math.min(170-height()/2,cy));}
- function render(){clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);}
+ function render(){clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);for(const m of visibleMarkers){m.dot.setAttribute("r",1.25/zoom);m.ring.setAttribute("r",2.05/zoom);m.ring.setAttribute("stroke-width",.25/zoom);}}
  function el(tag,attrs){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;}
  for(let x=110;x<=215;x+=10){svg.append(el("line",{x1:x,x2:x,y1:115,y2:170,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:x+2,y:118,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=x;svg.append(t);}
  for(let y=115;y<=170;y+=10){svg.append(el("line",{x1:110,x2:220,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:111,y:y-1,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=285-y;svg.append(t);}
@@ -25,11 +26,11 @@ function openLootMap(item){
  const addReport=document.createElement("button");addReport.type="button";addReport.textContent=tr("+ Lisää löytöpaikka","+ Add find");
  function message(t){reportInfo.textContent=t;}
  async function loadReports(){
- const id=++requestId;markerLayer.replaceChildren();if(!choices.value){message("");return;}
+ const id=++requestId;markerLayer.replaceChildren();visibleMarkers.length=0;
  message(tr("Ladataan löytöpaikkoja…","Loading finds…"));
- try{const u=new URL(api);u.searchParams.set("select","id,x,y,notes");u.searchParams.set("item_name","eq."+choices.value);const res=await fetch(u,{headers});if(!res.ok)throw Error();const rows=await res.json();if(id!==requestId)return;
- for(const row of rows){const g=el("g",{class:"loot-map-marker",tabindex:"0",role:"button","aria-label":row.notes||choices.value});const c=el("circle",{cx:row.x,cy:row.y,r:.7,fill:"#f1c96b",stroke:"#20251d","stroke-width":".15"});g.append(c);const t=el("title",{});t.textContent=row.notes||choices.value;g.append(t);const show=()=>message(row.notes||choices.value);g.addEventListener("click",show);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")show();});markerLayer.append(g);}
- message(rows.length+tr(" hyväksyttyä löytöpaikkaa"," approved finds"));
+ try{const u=new URL(api);u.searchParams.set("select","id,item_name,x,y,notes");u.searchParams.set("status","eq.approved");u.searchParams.set("order","id.asc");if(choices.value)u.searchParams.set("item_name","eq."+choices.value);const res=await fetch(u,{headers});if(!res.ok)throw Error();const rows=await res.json();if(id!==requestId)return;
+ for(const row of rows){const label=row.item_name+(row.notes?" — "+row.notes:"");const g=el("g",{class:"loot-map-marker",tabindex:"0",role:"button","aria-label":label});const ring=el("circle",{cx:row.x,cy:row.y,fill:"#20251d","fill-opacity":".65",stroke:"#20251d","pointer-events":"none"});const c=el("circle",{cx:row.x,cy:row.y,fill:"#ffd34d",stroke:"#20251d","stroke-width":".15","vector-effect":"non-scaling-stroke"});g.append(ring,c);const t=el("title",{});t.textContent=label;g.append(t);const show=()=>message(label);g.addEventListener("click",show);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show();}});markerLayer.append(g);visibleMarkers.push({dot:c,ring});}
+ render();message(rows.length?rows.length+tr(" hyväksyttyä löytöpaikkaa — klikkaa keltaista merkkiä."," approved finds — click a yellow marker."):tr("Ei hyväksyttyjä löytöpaikkoja.","No approved finds."));
  }catch{if(id===requestId)message(tr("Löytöpaikkoja ei voitu ladata. Tietokanta pitää ensin ottaa käyttöön.","Could not load finds. The database must be set up first."));}
  }
  addReport.onclick=()=>{if(!choices.value){message(tr("Valitse ensin tavara.","Select an item first."));return;}adding=!adding;addReport.setAttribute("aria-pressed",String(adding));message(adding?tr("Klikkaa löytöpaikkaa kartasta. Raahaa tarvittaessa karttaa ensin.","Click the find location on the map. Drag first if needed."):"");};
