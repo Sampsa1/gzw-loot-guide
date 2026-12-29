@@ -17,6 +17,9 @@ function openLootMap(item){
  for(let x=110;x<=215;x+=10){svg.append(el("line",{x1:x,x2:x,y1:115,y2:170,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:x+2,y:118,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=x;svg.append(t);}
  for(let y=115;y<=170;y+=10){svg.append(el("line",{x1:110,x2:220,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:111,y:y-1,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=285-y;svg.append(t);}
  const status=document.createElement("p");status.className="loot-map-item-source";
+ const placeLayer=el("g",{"aria-hidden":"true","pointer-events":"none"});svg.append(placeLayer);
+ const places=[{name:"Ground Zero",x:149,y:141},{name:"Ban Pa",x:198,y:145},{name:"YBL-1",x:160,y:120},{name:"Fort Narith",x:142,y:131}];
+ for(const p of places){const t=el("text",{x:p.x,y:p.y,"text-anchor":"middle",class:"loot-map-place"});t.textContent=p.name;placeLayer.append(t);}
  const markerLayer=el("g",{});svg.append(markerLayer);
  let adding=false, requestId=0;
  const api="https://qvrbpziwqbuquuegrdbs.supabase.co/rest/v1/loot_reports";
