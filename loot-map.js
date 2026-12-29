@@ -21,7 +21,7 @@ function openLootMap(item){
  let adding=false, requestId=0;
  const api="https://qvrbpziwqbuquuegrdbs.supabase.co/rest/v1/loot_reports";
  const key="sb_publishable_UXLH8XU6GYkwD45bD-snqQ_D-4QuQGu";
- const headers={apikey:key,Authorization:"Bearer "+key};
+ const headers={apikey:key};
  const reportInfo=document.createElement("p");reportInfo.className="loot-map-status";frame.after(reportInfo);
  const addReport=document.createElement("button");addReport.type="button";addReport.textContent=tr("+ Lisää löytöpaikka","+ Add find");
  function message(t){reportInfo.textContent=t;}
