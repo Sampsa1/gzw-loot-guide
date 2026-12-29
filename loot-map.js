@@ -12,7 +12,7 @@ function openLootMap(item){
  const width=()=>110/zoom,height=()=>55/zoom;
  const visibleMarkers=[];
  function clamp(){cx=Math.max(110+width()/2,Math.min(220-width()/2,cx));cy=Math.max(115+height()/2,Math.min(170-height()/2,cy));}
- function render(){clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);for(const m of visibleMarkers){m.dot.setAttribute("r",1.25/zoom);m.ring.setAttribute("r",2.05/zoom);m.ring.setAttribute("stroke-width",.25/zoom);}}
+ function render(){clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);for(const m of visibleMarkers){m.dot.setAttribute("r",1.25/zoom);m.ring.setAttribute("r",2.05/zoom);m.ring.setAttribute("stroke-width",.25/zoom);m.hit.setAttribute("r",4/zoom);}}
  function el(tag,attrs){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;}
  for(let x=110;x<=215;x+=10){svg.append(el("line",{x1:x,x2:x,y1:115,y2:170,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:x+2,y:118,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=x;svg.append(t);}
  for(let y=115;y<=170;y+=10){svg.append(el("line",{x1:110,x2:220,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:111,y:y-1,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=285-y;svg.append(t);}
@@ -22,14 +22,15 @@ function openLootMap(item){
  const api="https://qvrbpziwqbuquuegrdbs.supabase.co/rest/v1/loot_reports";
  const key="sb_publishable_UXLH8XU6GYkwD45bD-snqQ_D-4QuQGu";
  const headers={apikey:key};
- const reportInfo=document.createElement("p");reportInfo.className="loot-map-status";frame.after(reportInfo);
+ const reportInfo=document.createElement("p");reportInfo.className="loot-map-status";reportInfo.setAttribute("role","status");frame.after(reportInfo);
+ const detail=document.createElement("section");detail.className="loot-map-detail";detail.hidden=true;detail.setAttribute("aria-label",tr("Löytöpaikan tiedot","Find details"));const detailTitle=document.createElement("strong"),detailNotes=document.createElement("span"),detailClose=document.createElement("button");detailClose.type="button";detailClose.textContent="×";detailClose.setAttribute("aria-label",tr("Sulje tiedot","Close details"));detailClose.onclick=()=>{detail.hidden=true;};detail.append(detailTitle,detailNotes,detailClose);frame.after(detail);
  const addReport=document.createElement("button");addReport.type="button";addReport.textContent=tr("+ Lisää löytöpaikka","+ Add find");
  function message(t){reportInfo.textContent=t;}
  async function loadReports(){
- const id=++requestId;markerLayer.replaceChildren();visibleMarkers.length=0;
+ const id=++requestId;markerLayer.replaceChildren();visibleMarkers.length=0;detail.hidden=true;
  message(tr("Ladataan löytöpaikkoja…","Loading finds…"));
  try{const u=new URL(api);u.searchParams.set("select","id,item_name,x,y,notes");u.searchParams.set("status","eq.approved");u.searchParams.set("order","id.asc");if(choices.value)u.searchParams.set("item_name","eq."+choices.value);const res=await fetch(u,{headers});if(!res.ok)throw Error();const rows=await res.json();if(id!==requestId)return;
- for(const row of rows){const label=row.item_name+(row.notes?" — "+row.notes:"");const g=el("g",{class:"loot-map-marker",tabindex:"0",role:"button","aria-label":label});const ring=el("circle",{cx:row.x,cy:row.y,fill:"#20251d","fill-opacity":".65",stroke:"#20251d","pointer-events":"none"});const c=el("circle",{cx:row.x,cy:row.y,fill:"#ffd34d",stroke:"#20251d","stroke-width":".15","vector-effect":"non-scaling-stroke"});g.append(ring,c);const t=el("title",{});t.textContent=label;g.append(t);const show=()=>message(label);g.addEventListener("click",show);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show();}});markerLayer.append(g);visibleMarkers.push({dot:c,ring});}
+ for(const row of rows){const label=row.item_name+(row.notes?" — "+row.notes:"");const g=el("g",{class:"loot-map-marker",tabindex:"0",role:"button","aria-label":label});const ring=el("circle",{cx:row.x,cy:row.y,fill:"#20251d","fill-opacity":".65",stroke:"#20251d","pointer-events":"none"});const c=el("circle",{cx:row.x,cy:row.y,fill:"#ffd34d",stroke:"#20251d","stroke-width":".15","vector-effect":"non-scaling-stroke"});const hit=el("circle",{cx:row.x,cy:row.y,r:4/zoom,fill:"transparent",stroke:"none","pointer-events":"all"});g.append(ring,c,hit);const t=el("title",{});t.textContent=label;g.append(t);const show=()=>{detailTitle.textContent=row.item_name;detailNotes.textContent=row.notes||tr("Ei lisätietoja.","No additional details.");detail.hidden=false;};g.addEventListener("pointerdown",e=>{if(!adding)e.stopPropagation();});g.addEventListener("click",e=>{if(adding)return;e.stopPropagation();show();});g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();show();}});markerLayer.append(g);visibleMarkers.push({dot:c,ring,hit});}
  render();message(rows.length?rows.length+tr(" hyväksyttyä löytöpaikkaa — klikkaa keltaista merkkiä."," approved finds — click a yellow marker."):tr("Ei hyväksyttyjä löytöpaikkoja.","No approved finds."));
  }catch{if(id===requestId)message(tr("Löytöpaikkoja ei voitu ladata. Tietokanta pitää ensin ottaa käyttöön.","Could not load finds. The database must be set up first."));}
  }
