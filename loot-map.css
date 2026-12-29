@@ -65,3 +65,10 @@
 .loot-map-marker{cursor:grab}
 
 .loot-map-place{font:600 1.15px system-ui,sans-serif;fill:#f4efd9;stroke:#182018;stroke-width:.3px;paint-order:stroke;stroke-linejoin:round;opacity:.8}
+
+.loot-map-frame{position:relative}
+.loot-map-hover{position:absolute;z-index:3;transform:translate(-50%,-100%);pointer-events:none;background:#172016;color:#f5f2d9;border:1px solid #87936b;border-radius:5px;padding:5px 9px;white-space:nowrap;font-size:12px;box-shadow:0 2px 8px #0008}
+.loot-map-hover[hidden]{display:none}
+.loot-map-hover strong,.loot-map-hover small{display:block}
+.loot-map-hover small{color:#bdc6a9;font-size:10px}
+.loot-map-marker:hover path,.loot-map-marker:focus path{fill:#fff0a5}
