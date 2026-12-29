@@ -46,3 +46,5 @@
 .loot-map-frame svg{position:static;top:auto;left:auto;transform:none;width:100%;height:100%;max-height:none;aspect-ratio:auto}
 .loot-map-marker:hover path,.loot-map-marker:focus path{fill:#fff;stroke:#e6bc50}.loot-map-marker:hover circle:nth-child(2),.loot-map-marker:focus circle:nth-child(2){fill:#20251d;stroke:none}
 @media(max-width:600px){.loot-map-frame{width:min(100%,calc(200dvh - 280px));height:auto;max-height:calc(100dvh - 140px);aspect-ratio:2/1;margin:0 auto}.loot-map-frame svg{height:100%}}
+
+.loot-map-place{font:600 1.65px system-ui,sans-serif;letter-spacing:.04px;fill:#f4f0d7;stroke:#182018;stroke-width:.35px;paint-order:stroke;stroke-linejoin:round;opacity:.85;pointer-events:none}
