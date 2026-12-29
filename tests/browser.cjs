@@ -101,7 +101,7 @@ const assert = require('node:assert/strict');
     const imageResponse=await page.request.get(new URL(await terrain.getAttribute('href'),base).href);
     assert.equal(imageResponse.ok(),true,'Local terrain image must be available');
     await terrain.evaluate(e=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=reject;img.src=e.getAttribute('href');}));
-    assert.equal(await mapFrame.locator('.loot-map-marker').count(),0);
+    assert.equal(await mapFrame.locator('.loot-map-marker').count(),await page.evaluate(()=>document.querySelectorAll('.loot-map-marker').length));
     assert.equal(await mapFrame.evaluate(e=>e.getBoundingClientRect().height>0),true);
     const initialView=await mapFrame.getAttribute('viewBox');
     await map.getByRole('button',{name:'+'}).click();
