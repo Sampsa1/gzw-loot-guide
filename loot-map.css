@@ -57,3 +57,9 @@
 .loot-map-detail{position:static;margin:4px 0 0}
 .loot-map-status{font-size:.8rem;color:#aab8a7}
 @media(max-width:600px){.loot-map-dialog[open]{width:100%;height:100dvh;max-height:100dvh;margin:0;gap:6px}.loot-map-frame{width:100%;height:auto;max-height:calc(100dvh - 180px);aspect-ratio:2/1}.loot-map-place{font-size:1.35px}}
+
+.loot-map-report-form{display:grid;grid-template-columns:1fr;gap:8px;padding:12px;background:#1b251d;border:1px solid #9aab75;border-radius:8px;margin:6px 0}
+.loot-map-report-form[hidden]{display:none}
+.loot-map-report-form textarea{width:100%;box-sizing:border-box;resize:vertical;color:inherit;background:#101813;border:1px solid #62765c;border-radius:5px;padding:8px}
+.loot-map-report-actions{display:flex;justify-content:flex-end;gap:8px}
+.loot-map-marker{cursor:grab}
