@@ -63,3 +63,5 @@
 .loot-map-report-form textarea{width:100%;box-sizing:border-box;resize:vertical;color:inherit;background:#101813;border:1px solid #62765c;border-radius:5px;padding:8px}
 .loot-map-report-actions{display:flex;justify-content:flex-end;gap:8px}
 .loot-map-marker{cursor:grab}
+
+.loot-map-place{font:600 1.15px system-ui,sans-serif;fill:#f4efd9;stroke:#182018;stroke-width:.3px;paint-order:stroke;stroke-linejoin:round;opacity:.8}
