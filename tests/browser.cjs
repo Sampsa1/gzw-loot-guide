@@ -97,7 +97,7 @@ const assert = require('node:assert/strict');
     assert.equal(await map.isVisible(),true);
     const mapFrame=map.locator('iframe');
     assert.equal(await mapFrame.count(),1);
-    assert.equal(await mapFrame.getAttribute('src'),'https://mapgenie.io/gray-zone-warfare/maps/lamang?embed=light');
+    assert.equal(await mapFrame.getAttribute('src'),'https://mapgenie.io/gray-zone-warfare/maps/lamang-island?embed=light');
     assert.equal(await mapFrame.evaluate(e=>e.getBoundingClientRect().height>0),true);
     await map.getByRole('button',{name:'Close map'}).click();
     await wood.click();
