@@ -24,6 +24,14 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
 
+      - name: Diagnose terrain image source
+        if: always()
+        run: |
+          curl -sSL -D /tmp/map-headers -o /tmp/map-image "https://gzwarfare.com/assets/evidence/maps/lamang-05-terrain.webp"
+          cat /tmp/map-headers
+          file /tmp/map-image
+          curl -sSL "https://gzwarfare.com/karta/" -o /tmp/map-page
+          python3 -c 'import re; from pathlib import Path; s=Path("/tmp/map-page").read_text(); print("\n".join(re.findall(r"[^\s\"\047<>]*(?:terrain|\\.webp|\\.js)[^\s\"\047<>]*",s,re.I)[:50]))'
       - name: Audit every catalog item
         if: always()
         run: node tests/catalog-audit.cjs
