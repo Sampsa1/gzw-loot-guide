@@ -1,8 +1,6 @@
 /* Independent, area-level Lamang map. Coordinates are illustrative, not verified spawns. */
-const mapAreas=[{x:168,y:124,name:"Nam Thaven"},{x:169,y:155,name:"Ground Zero"},{x:199,y:117,name:"Blue Lagoon"},{x:198,y:132,name:"Tiger Bay"},{x:160,y:128,name:"YBL-1"}];
 const mapPanel=document.createElement("dialog");mapPanel.className="loot-map-dialog";mapPanel.setAttribute("aria-label","Loot map");document.body.append(mapPanel);
 const mapButton=document.createElement("button");mapButton.type="button";mapButton.textContent="🗺 "+tr("Kartta","Map");mapButton.setAttribute("aria-haspopup","dialog");controls.append(mapButton);
-function areaMatches(item,area){const source=(lootSource(item).text+" "+(isKey(item)?keyUse(item):"")).toLowerCase();return source.includes(area.name.toLowerCase());}
 function openLootMap(item){
  mapPanel.replaceChildren();
  const head=document.createElement("div");head.className="loot-map-head";const title=document.createElement("h2");title.textContent=tr("Lamangin loot-kartta","Lamang loot map");const close=document.createElement("button");close.type="button";close.textContent="×";close.setAttribute("aria-label",tr("Sulje kartta","Close map"));close.onclick=()=>mapPanel.close();head.append(title,close);mapPanel.append(head);
@@ -18,17 +16,17 @@ function openLootMap(item){
  for(let x=110;x<=215;x+=10){svg.append(el("line",{x1:x,x2:x,y1:115,y2:170,stroke:"currentColor","stroke-opacity":".25","stroke-width":".2"}));const t=el("text",{x:x+2,y:118,"font-size":"1.8",fill:"currentColor"});t.textContent=x;svg.append(t);}
  for(let y=115;y<=170;y+=10){svg.append(el("line",{x1:110,x2:220,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".25","stroke-width":".2"}));const t=el("text",{x:111,y:y-1,"font-size":"1.8",fill:"currentColor"});t.textContent=285-y;svg.append(t);}
  const status=document.createElement("p");status.className="loot-map-item-source";
- const visible=item?mapAreas.filter(a=>areaMatches(item,a)):mapAreas;
- for(const a of visible){const g=el("g",{transform:`translate(${a.x} ${285-a.y})`,class:"loot-map-marker",tabindex:"0",role:"button","aria-label":a.name});g.append(el("circle",{r:1.6,fill:"#d4b86a",stroke:"#20251d","stroke-width":".3"}));const t=el("text",{y:-2.5,"text-anchor":"middle","font-size":"2.2",fill:"currentColor"});t.textContent=a.name;g.append(t);const select=()=>{status.textContent=a.name+" · "+tr("Alueen arvioitu sijainti, ei tarkka löytöpaikka.","Approximate area, not an exact spawn.");};g.addEventListener("click",select);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});svg.append(g);}
- function changeZoom(next){zoom=Math.max(1,Math.min(8,next));render();}
- svg.addEventListener("wheel",e=>{e.preventDefault();changeZoom(zoom*(e.deltaY<0?1.2:1/1.2));},{passive:false});
- svg.addEventListener("pointerdown",e=>{if(e.target.closest(".loot-map-marker"))return;drag={x:e.clientX,y:e.clientY,cx,cy};svg.setPointerCapture(e.pointerId);});
- svg.addEventListener("pointermove",e=>{if(!drag)return;const rect=svg.getBoundingClientRect();const scale=Math.min(rect.width/width(),rect.height/height());cx=drag.cx-(e.clientX-drag.x)/scale;cy=drag.cy-(e.clientY-drag.y)/scale;render();});
- for(const event of ["pointerup","pointercancel","lostpointercapture"])svg.addEventListener(event,()=>{drag=null;});
- const bar=document.createElement("div");bar.className="loot-map-zoom";for(const [label,action] of [["+",()=>changeZoom(zoom*1.5)],["−",()=>changeZoom(zoom/1.5)],[tr("Palauta","Reset"),()=>{cx=165;cy=142.5;zoom=1;render();}]]){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=action;bar.append(b);}mapPanel.append(bar);
- status.textContent=item?tr("Tavara: ","Item: ")+item.name+" · "+lootSource(item).text:tr("Valitse alue nähdäksesi sen tiedot.","Select an area to see its details.");mapPanel.append(status);
+ function changeZoom(next,px,py){const old=zoom;zoom=Math.max(1,Math.min(16,next));const rect=svg.getBoundingClientRect();const fx=px==null?.5:Math.max(0,Math.min(1,(px-rect.left)/rect.width));const fy=py==null?.5:Math.max(0,Math.min(1,(py-rect.top)/rect.height));cx+=(fx-.5)*(110/old-width());cy+=(fy-.5)*(55/old-height());render();}
+ const pointers=new Map();let pinch=null;
+ svg.addEventListener("wheel",e=>{e.preventDefault();changeZoom(zoom*Math.exp(-e.deltaY*.002),e.clientX,e.clientY);},{passive:false});
+ svg.addEventListener("pointerdown",e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);if(pointers.size===2){const [a,b]=[...pointers.values()];pinch={distance:Math.hypot(a.x-b.x,a.y-b.y)};}});
+ svg.addEventListener("pointermove",e=>{const prev=pointers.get(e.pointerId);if(!prev)return;const rect=svg.getBoundingClientRect();pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()];const distance=Math.hypot(a.x-b.x,a.y-b.y);if(pinch&&pinch.distance>0)changeZoom(zoom*distance/pinch.distance,(a.x+b.x)/2,(a.y+b.y)/2);pinch={distance};}else{cx-=(e.clientX-prev.x)*width()/rect.width;cy-=(e.clientY-prev.y)*height()/rect.height;render();}});
+ function release(e){pointers.delete(e.pointerId);pinch=null;}
+ for(const event of ["pointerup","pointercancel","lostpointercapture"])svg.addEventListener(event,release);
+ const bar=document.createElement("div");bar.className="loot-map-zoom";for(const [label,action] of [["+",()=>changeZoom(zoom*2)],["−",()=>changeZoom(zoom/2)],[tr("Palauta","Reset"),()=>{cx=165;cy=142.5;zoom=1;render();}]]){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=action;bar.append(b);}mapPanel.append(bar);
+ status.textContent=item?tr("Tavara: ","Item: ")+item.name+" · "+lootSource(item).text:tr("Maastokartta","Terrain map");mapPanel.append(status);
  /*reference.className="loot-map-reference";const summary=document.createElement("summary");summary.textContent=tr("Virallinen maastokuvan esikatselu","Official terrain image preview");const image=document.createElement("img");image.src="https://gzw.madfinger.games/cms/03_content_09_Map_In_Game_8e809cb7fe/03_content_09_Map_In_Game_8e809cb7fe.jpg";image.alt="MADFINGER Games Lamang map";image.loading="lazy";reference.append(summary,image);mapPanel.append(reference); */
- const disclaimer=document.createElement("p");disclaimer.className="loot-map-credit";disclaimer.textContent=tr("GZWarfare / MADFINGER Games 0.5 -maastokuva. Ruudukon kohdistus on alustava; merkinnät eivät ole varmistettuja esinepaikkoja.","GZWarfare / MADFINGER Games 0.5 terrain. Grid registration is approximate; markers are not verified item locations.");mapPanel.append(disclaimer);
+ const disclaimer=document.createElement("p");disclaimer.className="loot-map-credit";disclaimer.textContent=tr("GZWarfare / MADFINGER Games 0.5 -maastokuva. Ei vielä varmistettuja loot-merkintöjä.","GZWarfare / MADFINGER Games 0.5 terrain. No verified loot markers yet.");mapPanel.append(disclaimer);
  const source=document.createElement("a");source.href="https://gzwarfare.com/karta/";source.target="_blank";source.rel="noopener noreferrer";source.textContent=tr("Vertaa: GZWarfaren maastokartta","Compare: GZWarfare terrain map");mapPanel.append(source);
  render();if(!mapPanel.open)mapPanel.showModal();
 }
