@@ -4,3 +4,5 @@
 .loot-map-frame{overflow:hidden;background:rgba(90,110,75,.12)}.loot-map-frame svg{touch-action:none;cursor:grab;user-select:none}.loot-map-frame svg:active{cursor:grabbing}.loot-map-marker{cursor:pointer;outline:none}.loot-map-marker:hover circle,.loot-map-marker:focus circle{fill:#fff;stroke:#d4b86a}.loot-map-marker text{paint-order:stroke;stroke:var(--bg,#20251d);stroke-width:.35px;stroke-linejoin:round;pointer-events:none}
 
 .loot-map-reference{margin:12px 0}.loot-map-reference summary{cursor:pointer}.loot-map-reference img{display:block;width:100%;height:auto;margin-top:8px;border-radius:8px}
+
+.loot-map-terrain{pointer-events:none}.terrain-unavailable::after{content:'Maastokuva ei latautunut / Terrain image unavailable';display:block;padding:8px;font-size:.8rem}
