@@ -12,14 +12,13 @@ function openLootMap(item){
  const width=()=>110/zoom,height=()=>55/zoom;
  const visibleMarkers=[];
  function clamp(){cx=Math.max(110+width()/2,Math.min(220-width()/2,cx));cy=Math.max(115+height()/2,Math.min(170-height()/2,cy));}
- function render(){clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);for(const m of visibleMarkers){m.node.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${1/zoom})`);}}
+ function render(){clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);for(const m of visibleMarkers){m.node.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${1/zoom})`);}if(typeof updateDraft==="function")updateDraft();}
  function el(tag,attrs){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;}
  for(let x=110;x<=215;x+=10){svg.append(el("line",{x1:x,x2:x,y1:115,y2:170,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:x+2,y:118,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=x;svg.append(t);}
  for(let y=115;y<=170;y+=10){svg.append(el("line",{x1:110,x2:220,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:111,y:y-1,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=285-y;svg.append(t);}
  const status=document.createElement("p");status.className="loot-map-item-source";
  const placeLayer=el("g",{"aria-hidden":"true","pointer-events":"none"});svg.append(placeLayer);
- const places=[{name:"Kiu Vongsa",x:141,y:121},{name:"Nam Thaven",x:171,y:167},{name:"Pha Lang",x:202,y:123},{name:"Sawmill",x:139,y:141},{name:"Hunter’s Paradise",x:159,y:117},{name:"Ban Pa",x:205,y:148},{name:"Pha Lang Airfield",x:182,y:127},{name:"YBL-1",x:143,y:163},{name:"Blue Lagoon",x:203,y:168},{name:"Midnight Sapphire",x:171,y:119},{name:"Fort Narith",x:143,y:156},{name:"Tiger Bay",x:198,y:155},{name:"Ground Zero",x:150,y:145}];
- for(const p of places){const t=el("text",{x:p.x,y:p.y,"text-anchor":"middle",class:"loot-map-place"});t.textContent=p.name;placeLayer.append(t);}
+ // Unverified place labels are omitted until their exact positions are confirmed.
  const markerLayer=el("g",{});svg.append(markerLayer);
  let adding=false, requestId=0;
  const api="https://qvrbpziwqbuquuegrdbs.supabase.co/rest/v1/loot_reports";
@@ -37,10 +36,30 @@ function openLootMap(item){
  render();message(rows.length?rows.length+tr(" hyväksyttyä löytöpaikkaa — klikkaa keltaista merkkiä."," approved finds — click a yellow marker."):tr("Ei hyväksyttyjä löytöpaikkoja.","No approved finds."));
  }catch{if(id===requestId)message(tr("Löytöpaikkoja ei voitu ladata. Tietokanta pitää ensin ottaa käyttöön.","Could not load finds. The database must be set up first."));}
  }
- addReport.onclick=()=>{if(!choices.value){message(tr("Valitse ensin tavara.","Select an item first."));return;}adding=!adding;addReport.setAttribute("aria-pressed",String(adding));message(adding?tr("Klikkaa löytöpaikkaa kartasta. Raahaa tarvittaessa karttaa ensin.","Click the find location on the map. Drag first if needed."):"");};
+
+ const form=document.createElement("form");form.className="loot-map-detail loot-map-report-form";form.hidden=true;
+ const formTitle=document.createElement("strong");formTitle.textContent=tr("Lisää löytöpaikka","Add find");
+ const coords=document.createElement("span");
+ const field=document.createElement("textarea");field.maxLength=300;field.rows=3;field.placeholder=tr("Rakennus, laatikko tai muu lisätieto…","Building, container or other details…");
+ const itemLabel=document.createElement("span");
+ const cancel=document.createElement("button");cancel.type="button";cancel.textContent=tr("Peruuta","Cancel");
+ const submit=document.createElement("button");submit.type="submit";submit.textContent=tr("Lähetä hyväksyttäväksi","Submit for approval");
+ const actions=document.createElement("div");actions.className="loot-map-report-actions";actions.append(cancel,submit);form.append(formTitle,itemLabel,coords,field,actions);frame.after(form);
+ let draft=null,draftName="",dragging=false,ignoreClick=false;
+ const preview=el("g",{class:"loot-map-marker",style:"display:none"});const previewPin=el("path",{d:"M0 0 C-.35-.5 -1.65-1.6 -1.65-2.7 A1.65 1.65 0 1 1 1.65-2.7 C1.65-1.6 .35-.5 0 0 Z",fill:"#fff",stroke:"#20251d","stroke-width":".28"});const previewHit=el("circle",{cx:0,cy:-2.2,r:3.4,fill:"transparent","pointer-events":"all"});preview.append(previewPin,previewHit);svg.append(preview);
+ function updateDraft(){if(!draft){preview.style.display="none";return;}preview.style.display="";preview.setAttribute("transform",`translate(${draft.x} ${draft.y}) scale(${1/zoom})`);coords.textContent="X: "+draft.x.toFixed(2)+" · Y: "+(285-draft.y).toFixed(2);}
+ function clearDraft(){draft=null;adding=false;form.hidden=true;preview.style.display="none";addReport.setAttribute("aria-pressed","false");}
+ function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();if(!m)return null;const q=p.matrixTransform(m.inverse());return {x:Math.max(110,Math.min(220,q.x)),y:Math.max(115,Math.min(170,q.y))};}
+ addReport.onclick=()=>{if(!choices.value){message(tr("Valitse ensin tavara.","Select an item first."));return;}if(adding){clearDraft();return;}draftName=choices.value;adding=true;addReport.setAttribute("aria-pressed","true");detail.hidden=true;message(tr("Klikkaa karttaa. Voit siirtää merkkiä ennen lähettämistä.","Click the map. You can drag the marker before submitting."));};
+ cancel.onclick=()=>{clearDraft();message("");};
+ preview.addEventListener("pointerdown",e=>{if(!draft)return;e.preventDefault();e.stopImmediatePropagation();dragging=true;preview.setPointerCapture(e.pointerId);});
+ preview.addEventListener("pointermove",e=>{if(!dragging)return;e.stopImmediatePropagation();draft=point(e);updateDraft();});
+ function endDrag(e){if(!dragging)return;dragging=false;ignoreClick=true;e.stopImmediatePropagation();}
+ preview.addEventListener("pointerup",endDrag);preview.addEventListener("pointercancel",endDrag);preview.addEventListener("lostpointercapture",()=>{dragging=false;});
  let start=null;
  svg.addEventListener("pointerdown",e=>{start={x:e.clientX,y:e.clientY};});
- svg.addEventListener("click",async e=>{if(!adding||!start||Math.hypot(e.clientX-start.x,e.clientY-start.y)>5)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const matrix=svg.getScreenCTM();if(!matrix)return;const pt=p.matrixTransform(matrix.inverse());if(pt.x<110||pt.x>220||pt.y<115||pt.y>170)return;const notes=prompt(tr("Lisätieto (esim. rakennus tai laatikko):","Details (e.g. building or container):"));if(notes===null)return;const name=choices.value;adding=false;addReport.setAttribute("aria-pressed","false");message(tr("Tallennetaan…","Saving…"));try{const res=await fetch(api,{method:"POST",headers:{...headers,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({item_name:name,x:+pt.x.toFixed(3),y:+pt.y.toFixed(3),notes:notes.slice(0,300)})});if(!res.ok)throw Error();message(tr("Ilmoitus lähetetty! Se näkyy hyväksynnän jälkeen.","Report submitted! It will appear after approval."));}catch{message(tr("Tallennus epäonnistui. Tietokanta pitää ensin ottaa käyttöön.","Save failed. The database must be set up first."));}});
+ svg.addEventListener("click",e=>{if(ignoreClick){ignoreClick=false;return;}if(!adding||!start||Math.hypot(e.clientX-start.x,e.clientY-start.y)>5)return;const q=point(e);if(!q)return;draft=q;draftName=choices.value||draftName;itemLabel.textContent=draftName;field.value="";form.hidden=false;updateDraft();field.focus();});
+ form.onsubmit=async e=>{e.preventDefault();if(!draft)return;submit.disabled=true;cancel.disabled=true;message(tr("Tallennetaan…","Saving…"));try{const res=await fetch(api,{method:"POST",headers:{...headers,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({item_name:draftName,x:+draft.x.toFixed(3),y:+draft.y.toFixed(3),notes:field.value.trim()})});if(!res.ok)throw Error();clearDraft();message(tr("Ilmoitus lähetetty! Se näkyy hyväksynnän jälkeen.","Report submitted! It will appear after approval."));}catch{message(tr("Tallennus epäonnistui. Yritä uudelleen.","Save failed. Please try again."));}finally{submit.disabled=false;cancel.disabled=false;}};
  function changeZoom(next,px,py){const old=zoom;zoom=Math.max(1,Math.min(32,next));const rect=svg.getBoundingClientRect();const fx=px==null?.5:Math.max(0,Math.min(1,(px-rect.left)/rect.width));const fy=py==null?.5:Math.max(0,Math.min(1,(py-rect.top)/rect.height));cx+=(fx-.5)*(110/old-width());cy+=(fy-.5)*(55/old-height());render();}
  const pointers=new Map();let pinch=null;
  svg.addEventListener("wheel",e=>{e.preventDefault();changeZoom(zoom*Math.exp(-e.deltaY*.002),e.clientX,e.clientY);},{passive:false});
