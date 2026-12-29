@@ -92,7 +92,7 @@ const assert = require('node:assert/strict');
     assert.equal(await progress.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>=92&&r.height<48&&getComputedStyle(e).whiteSpace==='nowrap';}),true,'Progress button must fit on one line');
     await progress.click();
     assert.equal(await wood.locator('strong').innerText(), 'MARKED COMPLETE');
-    await page.getByRole('button',{name:'🗺 Map'}).click();
+    await page.locator('button[aria-haspopup="dialog"]').filter({hasText:/Kartta|Map/}).click();
     const map=page.locator('.loot-map-dialog');
     assert.equal(await map.isVisible(),true);
     const mapFrame=map.locator('svg');
