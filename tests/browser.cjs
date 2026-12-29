@@ -49,11 +49,11 @@ const assert = require('node:assert/strict');
     assert.equal(await cards.count(), 1);
     assert.equal(await cards.first().locator('h2').innerText(), 'Graphics Card');
     await cards.first().click();
-    const dialog = page.locator('dialog');
+    const dialog = page.locator('dialog[open]');
     assert.equal(await dialog.isVisible(), true);
     assert.match(await dialog.innerText(), /Graphics Card/);
     await page.keyboard.press('Escape');
-    assert.equal(await dialog.isVisible(), false);
+    assert.equal(await page.locator('dialog[open]').count(), 0);
 
     await cards.first().locator('.favorite-star').click();
     await page.locator('#clearSearch').click();
