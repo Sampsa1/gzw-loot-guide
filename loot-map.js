@@ -18,9 +18,8 @@ function openLootMap(item){
  for(let y=115;y<=170;y+=10){svg.append(el("line",{x1:110,x2:220,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:110.4,y:y+.5,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=285-y;svg.append(t);}
  const status=document.createElement("p");status.className="loot-map-item-source";
  const placeLayer=el("g",{class:"loot-map-places","aria-hidden":"true","pointer-events":"none"});svg.append(placeLayer);
- // Community grid-cell references, centered in each cell. Ground Zero is omitted until sourced.
- const places=[["Kiu Vongsa",141,164],["Nam Thaven",171,118],["Pha Lang",202,162],["Sawmill",139,144],["Hunter’s Paradise",159,168],["Ban Pa",205,137],["Pha Lang Airfield",182,158],["YBL-1",143,122],["Blue Lagoon",203,117],["Midnight Sapphire",171,166],["Fort Narith",143,129],["Tiger Bay",198,130]];
- for(const [name,x,y] of places){const t=el("text",{x:x+.5,y:285-(y+.5),"text-anchor":"middle",class:"loot-map-place"});t.textContent=name;placeLayer.append(t);}
+ // Place positions are shared with the admin editor.
+ fetch("https://qvrbpziwqbuquuegrdbs.supabase.co/rest/v1/loot_places?select=name,x,y",{headers:{apikey:"sb_publishable_UXLH8XU6GYkwD45bD-snqQ_D-4QuQGu"}}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(rows=>{for(const p of rows){const t=el("text",{x:p.x,y:p.y,"text-anchor":"middle",class:"loot-map-place"});t.textContent=p.name;placeLayer.append(t);}}).catch(()=>{});
 
  const markerLayer=el("g",{});svg.append(markerLayer);
  let adding=false, requestId=0;
