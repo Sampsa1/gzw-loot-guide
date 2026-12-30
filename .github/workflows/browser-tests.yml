@@ -11,14 +11,25 @@ permissions:
 jobs:
   chromium:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: npm install --no-save playwright@1.58.2
-      - run: npx playwright install --with-deps chromium
+      - name: Restore Playwright browser cache
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.58.2-chromium-shell
+      - name: Install Chromium and system dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Install system dependencies for cached Chromium
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
       - run: python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/gzw-http.log 2>&1 &
       - run: node tests/browser.cjs
         env:
@@ -27,10 +38,10 @@ jobs:
       - name: Diagnose terrain image source
         if: always()
         run: |
-          curl -sSL -D /tmp/map-headers -o /tmp/map-image "https://gzwarfare.com/assets/evidence/maps/lamang-05-terrain.webp"
+          curl --connect-timeout 5 --max-time 15 -sSL -D /tmp/map-headers -o /tmp/map-image "https://gzwarfare.com/assets/evidence/maps/lamang-05-terrain.webp"
           cat /tmp/map-headers
           file /tmp/map-image
-          curl -sSL "https://gzwarfare.com/karta/" -o /tmp/map-page
+          curl --connect-timeout 5 --max-time 15 -sSL "https://gzwarfare.com/karta/" -o /tmp/map-page
           python3 -c 'import re; from pathlib import Path; s=Path("/tmp/map-page").read_text(); print("\n".join(re.findall(r"[^\s\"\047<>]*(?:terrain|\\.webp|\\.js)[^\s\"\047<>]*",s,re.I)[:50]))'
       - name: Audit every catalog item
         if: always()
