@@ -50,3 +50,5 @@ button.progress-button{display:inline-flex;flex-direction:row;align-items:center
 
 /* Food and ammunition have no recommendation row. */
 article.simple-item{grid-template-rows:auto 1fr}
+
+.progress-controls{display:flex;align-items:center;gap:.45rem;white-space:nowrap;margin:.35rem 0}.progress-controls button{min-width:2rem;min-height:2rem;padding:.2rem .5rem}.progress-controls span{font-variant-numeric:tabular-nums;min-width:3rem;text-align:center}.priority{font-weight:600}.loot-indicator{font-size:.85em}
