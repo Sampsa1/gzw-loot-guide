@@ -18,7 +18,7 @@ function openLootMap(item){
  const width=()=>160/zoom,height=()=>75/zoom;
  const visibleMarkers=[];
  function clamp(){cx=Math.max(90+width()/2,Math.min(250-width()/2,cx));cy=Math.max(110+height()/2,Math.min(185-height()/2,cy));}
- function render(){hideHover();clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);gridLayer.querySelectorAll(".loot-map-grid-minor").forEach(n=>n.style.display=zoom>=2?"":"none");for(const m of visibleMarkers){m.node.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${1/zoom})`);}if(typeof updateDraft==="function")updateDraft();const labels=svg.querySelector(".loot-map-places");if(labels)labels.style.display=zoom>=4?"none":"";}
+ function render(){hideHover();clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);gridLayer.querySelectorAll(".loot-map-grid-minor").forEach(n=>n.style.display=zoom>=2?"":"none");gridLayer.querySelectorAll(".loot-map-grid-label-10").forEach(n=>n.style.display=zoom>=2?"":"none");gridLayer.querySelectorAll(".loot-map-grid-label-5").forEach(n=>n.style.display=zoom>=4?"":"none");for(const m of visibleMarkers){m.node.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${1/zoom})`);}if(typeof updateDraft==="function")updateDraft();const labels=svg.querySelector(".loot-map-places");if(labels)labels.style.display=zoom>=4?"none":"";}
  function el(tag,attrs){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;}
  // The terrain extends beyond the playable game grid. Keep the grid inside
  // the same game-coordinate bounds used for finds and coordinate selection.
@@ -42,6 +42,13 @@ function openLootMap(item){
   const y=gameToMap(110,gy).y;
   gridLayer.append(el("line",{x1:grid.left,x2:grid.right,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));
   const t=el("text",{class:"loot-map-grid-y-label",x:grid.left+.4,y:y+.8,"font-size":"1.1",fill:"currentColor","fill-opacity":".75"});t.textContent=gy;gridLayer.append(t);
+ }
+ // Local labels remain visible when the outer grid labels are off-screen.
+ for(let x=115;x<220;x+=5){
+  for(let gy=120;gy<170;gy+=5){
+   const major=x%10===0&&gy%10===0;
+   const t=el("text",{class:major?"loot-map-grid-label-10":"loot-map-grid-label-5",x:x+.15,y:gameToMap(x,gy).y+.65,"font-size":major?".8":".65",fill:"currentColor","fill-opacity":".85",stroke:"none",style:"display:none"});t.textContent=x+","+gy;gridLayer.append(t);
+  }
  }
  gridLayer.append(el("rect",{x:grid.left,y:grid.top,width:grid.right-grid.left,height:grid.bottom-grid.top,fill:"none",stroke:"currentColor","stroke-opacity":".18","stroke-width":".12"}));
  const status=document.createElement("p");status.className="loot-map-item-source";
