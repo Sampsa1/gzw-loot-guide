@@ -76,3 +76,7 @@
 /* Match the 160 × 75 map view; cap width before height to avoid SVG letterboxing. */
 .loot-map-frame{width:min(100%,calc((96dvh - 180px)*32/15));height:auto;max-height:none;aspect-ratio:32/15;margin:0 auto}
 @media(max-width:600px){.loot-map-frame{width:min(100%,calc((100dvh - 180px)*32/15));height:auto;max-height:none;aspect-ratio:32/15}}
+
+/* SVG and its container use identical geometry, including admin previews. */
+.loot-map-frame svg{width:100%;height:100%;display:block;aspect-ratio:32/15}
+.loot-map-grid-minor{vector-effect:non-scaling-stroke;stroke-width:.35px}
