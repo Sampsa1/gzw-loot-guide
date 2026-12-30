@@ -1,0 +1,486 @@
+# Loot location audit — 2026-12-30
+
+Scope: 478 fallback catalog records. A source-name match means an item is mentioned in the site's location data, not that its spawn is verified. Container pools and old sources are possible search areas only.
+- no item-specific location source identified: 256
+- existing location reference: 94
+- unlock metadata only; no reviewed spawn: 128
+
+
+- 10% Morphine Solution — no item-specific location source identified
+- Acetic Anhydride — existing location reference
+- Acetylene Cylinder — existing location reference
+- Acumulator Drill — no item-specific location source identified
+- AI Targeting Module — existing location reference
+- Allanach Single Malt Scotch - 40y — no item-specific location source identified
+- Ammonium Chloride — existing location reference
+- AN/PYQ-10 — no item-specific location source identified
+- Analog Indicator — existing location reference
+- Aniline — existing location reference
+- Aramid Cloth — no item-specific location source identified
+- ATM Hacking Tool — no item-specific location source identified
+- Avionics Processor Board — existing location reference
+- AZART P1 Radio — no item-specific location source identified
+- Biohazard Canister — no item-specific location source identified
+- Biometric Access Card — no item-specific location source identified
+- Biometric Thumb Drive — existing location reference
+- Black Credit Card — no item-specific location source identified
+- Black Luxury Phone — no item-specific location source identified
+- Bleach — no item-specific location source identified
+- Bone Density Stimulant — no item-specific location source identified
+- Brake Fluid — no item-specific location source identified
+- Breda Rum - 30y — no item-specific location source identified
+- Broken Angle Grinder — no item-specific location source identified
+- Broken Carpentry Hammer — no item-specific location source identified
+- Broken Handsaw — no item-specific location source identified
+- Broken Jigsaw — no item-specific location source identified
+- Broken Nailgun — no item-specific location source identified
+- Broken Screwdriver — no item-specific location source identified
+- Broken Wrench — no item-specific location source identified
+- Bromopyridine — no item-specific location source identified
+- Burner Head — existing location reference
+- Businessman ID Card — no item-specific location source identified
+- C2 Military Laptop — no item-specific location source identified
+- Camouflage Fabric — no item-specific location source identified
+- Car Battery — no item-specific location source identified
+- Carton of Tahirs Cigarettes — no item-specific location source identified
+- Chemicals — existing location reference
+- Chloroform — no item-specific location source identified
+- Circuit Board — existing location reference
+- Citric Acid — existing location reference
+- Common Credit Card — no item-specific location source identified
+- CPU — existing location reference
+- CPU Card — no item-specific location source identified
+- Crystal Prism — existing location reference
+- Dark Pearl Necklace — no item-specific location source identified
+- Deck of Cards — no item-specific location source identified
+- Deep-Space Observation Data Drive — no item-specific location source identified
+- Delicate Perfume Bottle — no item-specific location source identified
+- Diamond Earrings — no item-specific location source identified
+- Diamond Ring — no item-specific location source identified
+- Diamond-Coral Ring — no item-specific location source identified
+- Digital Camera — no item-specific location source identified
+- Digital Synthesis Engine — no item-specific location source identified
+- Disinfectant — no item-specific location source identified
+- Drain Cleaner — no item-specific location source identified
+- Driver's Licence — no item-specific location source identified
+- Dynamo — existing location reference
+- Edetate Disodium — existing location reference
+- Elaborate Ring — no item-specific location source identified
+- Electrical Parts — existing location reference
+- Electronic Warfare Configuration Drive — no item-specific location source identified
+- Emerald Necklace — no item-specific location source identified
+- Empty Autoinjector — no item-specific location source identified
+- Encrypted Hard Disk Drive — no item-specific location source identified
+- Encryption Key Drive — no item-specific location source identified
+- Ether — existing location reference
+- Ethyl Alcohol — existing location reference
+- Expensive Smartphone — no item-specific location source identified
+- Fabrics — existing location reference
+- Fine Metal Mesh — existing location reference
+- Fishing Line — no item-specific location source identified
+- Flight Data Drive — no item-specific location source identified
+- FPGA Module — existing location reference
+- Fragrant Perfume Bottle — no item-specific location source identified
+- Fuel Canister — no item-specific location source identified
+- Garden Lime — no item-specific location source identified
+- Gemstone Ring — no item-specific location source identified
+- Glass — existing location reference
+- GLONASS Grot-M Navigation Receiver — no item-specific location source identified
+- Glucose — existing location reference
+- Gold Credit Card — no item-specific location source identified
+- Gold Necklace — no item-specific location source identified
+- Gold Ring — no item-specific location source identified
+- Goodlad Whiskey - 20y — no item-specific location source identified
+- Graphics Card — existing location reference
+- Gray Heroin — no item-specific location source identified
+- Hand Mirror — no item-specific location source identified
+- Handheld ECM Jammer — no item-specific location source identified
+- Heavenly Perfume Bottle — no item-specific location source identified
+- HEPA Filter — existing location reference
+- HGCS-30 UAV Control Station — no item-specific location source identified
+- High-Quality Morphine Base — no item-specific location source identified
+- High-Speed Digital Processor Board — existing location reference
+- Human Growth Hormone — no item-specific location source identified
+- Hydrochloric Acid — existing location reference
+- Incriminating Data Drive — no item-specific location source identified
+- Incriminating Phone Logs — no item-specific location source identified
+- Industrial Solvent — no item-specific location source identified
+- Insect Repellant Spray — no item-specific location source identified
+- Iron Sucrose — existing location reference
+- Jumper Cables — no item-specific location source identified
+- KIK-11 Tactical Key Loader — no item-specific location source identified
+- Laboratory Flask — existing location reference
+- LAF Artillery Data Logs — no item-specific location source identified
+- Lambert Cigars — no item-specific location source identified
+- Lamp Oil — no item-specific location source identified
+- Laptop — no item-specific location source identified
+- Laser Tube — existing location reference
+- Lighter — no item-specific location source identified
+- Local ID Card — no item-specific location source identified
+- Low-Grade Gunpowder — no item-specific location source identified
+- Low-Quality Morphine Base — no item-specific location source identified
+- LTSD-4-3 Laser Designator — no item-specific location source identified
+- Luxury Smartphone — no item-specific location source identified
+- Luxury Smartwatch — no item-specific location source identified
+- Majestic Titanium Watch — no item-specific location source identified
+- Master Carbon SEAL Automatic Watch — no item-specific location source identified
+- Mechanical Parts — existing location reference
+- Mechanical Pipette — existing location reference
+- Medium-Quality Morphine Base — no item-specific location source identified
+- Methanol — existing location reference
+- Methylene Blue — existing location reference
+- Methylparaben — existing location reference
+- Microscope — existing location reference
+- Military Software — existing location reference
+- Missile Guidance Circuit — no item-specific location source identified
+- Modern Watch — no item-specific location source identified
+- Motherboard — existing location reference
+- Motor Oil — existing location reference
+- Motorbike Battery — no item-specific location source identified
+- Moutai - 50y — no item-specific location source identified
+- Multi-Bus Converter — existing location reference
+- Multimeter — existing location reference
+- Multitool — no item-specific location source identified
+- Naosaoad 100% Clean — no item-specific location source identified
+- Nerve Gas Canister — no item-specific location source identified
+- Noir Mist Cigarettes — no item-specific location source identified
+- NPI-2 Navigation Receiver — no item-specific location source identified
+- One-Time Pad Key Sheets — no item-specific location source identified
+- Operation Data Encrypted Hard Disk — no item-specific location source identified
+- Opium Gum — no item-specific location source identified
+- Oscilloscope — existing location reference
+- Oven-Controlled Crystal Oscillator — no item-specific location source identified
+- Pack of AA Batteries — no item-specific location source identified
+- Pack of Premium Coffee — no item-specific location source identified
+- Paracord — no item-specific location source identified
+- PBG-01+ UAV Control Station — no item-specific location source identified
+- PC Fan — existing location reference
+- Perfect Pearl Earrings — no item-specific location source identified
+- Phone Charger — no item-specific location source identified
+- Plastics — existing location reference
+- Platinum Credit Card — no item-specific location source identified
+- Platinum Ring — no item-specific location source identified
+- Plumbing Parts — existing location reference
+- Plutonium Canister — no item-specific location source identified
+- Power Supply — existing location reference
+- Propane Bottle — no item-specific location source identified
+- Pure White Heroin — no item-specific location source identified
+- Purified Water — no item-specific location source identified
+- R-438 Barrier-T — no item-specific location source identified
+- RAM — existing location reference
+- Refillable Lighter — no item-specific location source identified
+- Reflex Camera — no item-specific location source identified
+- Refrigerant — existing location reference
+- Reinforced Military Laptop — no item-specific location source identified
+- Rubber Renue — no item-specific location source identified
+- Rugged Military Tablet — no item-specific location source identified
+- Saline — existing location reference
+- Sapphire Pendant — no item-specific location source identified
+- Sarin Canister — no item-specific location source identified
+- Server CPU — existing location reference
+- Server RAM Module — existing location reference
+- Sewing Kit — no item-specific location source identified
+- Signal Generator — no item-specific location source identified
+- Signal Repeater RT97S — no item-specific location source identified
+- Silicone Sealant — existing location reference
+- Sleek Luxury Watch — no item-specific location source identified
+- Smartphone — no item-specific location source identified
+- Snake Wine — no item-specific location source identified
+- Sodium Carbonate — existing location reference
+- Sodium Citrate — existing location reference
+- Soldering Iron — existing location reference
+- Spoofing ASIC Module — existing location reference
+- Stabilized Morphine Sulfate Liquid — no item-specific location source identified
+- Stainless Steel Sheet — existing location reference
+- Steel — existing location reference
+- STRELETS-M Tablet — no item-specific location source identified
+- Sulfuric Acid — existing location reference
+- Tahirs Cigarettes — no item-specific location source identified
+- Theophylline — no item-specific location source identified
+- Thermal Blanket — no item-specific location source identified
+- Tooling Coolant — existing location reference
+- Toolset — existing location reference
+- Tourist ID Card — no item-specific location source identified
+- Tourist Passport — no item-specific location source identified
+- Tzintzimitl Tequila - 25y — no item-specific location source identified
+- UN Medical Tools — no item-specific location source identified
+- UNLRA Relief Manifest — no item-specific location source identified
+- Uplink Credentials Drive — no item-specific location source identified
+- USP Morphine Sulfate — no item-specific location source identified
+- Vapor Lamp — existing location reference
+- Vial of Antigens — no item-specific location source identified
+- VIP Passport — no item-specific location source identified
+- Vitamin B12 — existing location reference
+- Water Pump — existing location reference
+- Water Purification Tablets — no item-specific location source identified
+- Weapon Oil — no item-specific location source identified
+- White Lithium Grease — no item-specific location source identified
+- White Petrolatum — no item-specific location source identified
+- Wood — existing location reference
+- Zinc Electrode — existing location reference
+- Activated Charcoal — no item-specific location source identified
+- Advanced Flexible Splint — no item-specific location source identified
+- ARF Trauma Bandage 4 — existing location reference
+- Basic Surgical & Suture Kit — existing location reference
+- Civilian Flexible Splint — existing location reference
+- Civilian Gauze — existing location reference
+- Combat Tourniquet — existing location reference
+- DT-0X — no item-specific location source identified
+- Emergency Suture Kit — existing location reference
+- EPO — no item-specific location source identified
+- Fenethylline — no item-specific location source identified
+- Flexible Splint — existing location reference
+- HpR 3-S — no item-specific location source identified
+- Ibalin — existing location reference
+- Ibalin Bottle — existing location reference
+- Large Blood Bag — existing location reference
+- Large Hemostatic Syringe — existing location reference
+- M.F.A.T. Tourniquet — existing location reference
+- Medium Blood Bag — existing location reference
+- Meloxicam — existing location reference
+- Meloxicam Bottle — existing location reference
+- Methylphenidate — no item-specific location source identified
+- Morphine — existing location reference
+- Moxifloxacin — existing location reference
+- ORI-12 — no item-specific location source identified
+- Paracetamol — existing location reference
+- Paracetamol Bottle — existing location reference
+- Potassium Iodide — existing location reference
+- Retractable Tourniquet — existing location reference
+- SEAL Modular Bandage — existing location reference
+- Small Blood Bag — existing location reference
+- Small Hemostatic Syringe — existing location reference
+- Small Suture Kit — existing location reference
+- Strychnine — no item-specific location source identified
+- 1 Shot Energy Chews — no item-specific location source identified
+- Aques Water 1.5 l — existing location reference
+- Bamboo Shoots — no item-specific location source identified
+- Berg Bar Cookie Chocolate — no item-specific location source identified
+- Canned Tuna Chunks — no item-specific location source identified
+- Coco Jumbo Coconut Juice Drink — no item-specific location source identified
+- Combat Ration Pack — no item-specific location source identified
+- Cowboy Baked Beans — no item-specific location source identified
+- Dark Star Iced Coffee — no item-specific location source identified
+- Energy Bar Nuts and Fruits — no item-specific location source identified
+- Gray Focused Energy — no item-specific location source identified
+- HDR Meal — no item-specific location source identified
+- Infinity Isotonic Drink — no item-specific location source identified
+- Kaipo Lychee Nectar — no item-specific location source identified
+- Kasem Chocolate Wafers — no item-specific location source identified
+- Lucky Pork Liver Pâté — no item-specific location source identified
+- Lychee in Syrup — no item-specific location source identified
+- Mackerel in Teriyaki Sauce — no item-specific location source identified
+- Maknav Iced Tea — no item-specific location source identified
+- Noakon Water 0.6 l — no item-specific location source identified
+- Noakon Water 1.5 l — no item-specific location source identified
+- NuKlear Energy: Meltdown Mango — no item-specific location source identified
+- Organic Tofu — no item-specific location source identified
+- Power Energy Fuel — no item-specific location source identified
+- Premium Pork Luncheon Meat — no item-specific location source identified
+- Riminda Green Bubbly Bliss — no item-specific location source identified
+- Sinngua Lunch Meat — no item-specific location source identified
+- SnipSnap Crunchy — no item-specific location source identified
+- Spicy Thai Combat Meal — no item-specific location source identified
+- Sunrise Cola — no item-specific location source identified
+- Sunrise Cola (2 L) — no item-specific location source identified
+- TamTam DoubleChoc — no item-specific location source identified
+- Touchdown Lemon Soda — no item-specific location source identified
+- White Orchid Crystal Water 2 l — no item-specific location source identified
+- Windmill Almond Chocolate Bar — no item-specific location source identified
+- .222 Remington FMJ — no item-specific location source identified
+- .222 Remington HP — no item-specific location source identified
+- .222 Remington SP — no item-specific location source identified
+- .222 Remington VMax — no item-specific location source identified
+- .300 AAC Blackout AP — no item-specific location source identified
+- .300 AAC Blackout CQ — no item-specific location source identified
+- .300 AAC Blackout FMJ — no item-specific location source identified
+- .300 AAC Blackout Subsonic — no item-specific location source identified
+- .300 AAC Blackout V-MAX — no item-specific location source identified
+- .45 ACP AP — no item-specific location source identified
+- .45 ACP FMJ — no item-specific location source identified
+- .45 ACP Hydra-Shok — no item-specific location source identified
+- .45 ACP JHP +P — no item-specific location source identified
+- 12ga 00 Buckshot — no item-specific location source identified
+- 12ga FC 00 Buckshot — no item-specific location source identified
+- 12ga Slug — no item-specific location source identified
+- 12ga SST Sabot Slug — no item-specific location source identified
+- 4.6x30mm Action SX — no item-specific location source identified
+- 4.6x30mm AP SX — no item-specific location source identified
+- 4.6x30mm FMJ SX — no item-specific location source identified
+- 4.6x30mm Subsonic SX — no item-specific location source identified
+- 4.6x30mm V-max — no item-specific location source identified
+- 5.45x39mm BP (7N22) — no item-specific location source identified
+- 5.45x39mm BS (7N24) — no item-specific location source identified
+- 5.45x39mm BT (7BT4) — no item-specific location source identified
+- 5.45x39mm FMJ — no item-specific location source identified
+- 5.45x39mm HP — no item-specific location source identified
+- 5.45x39mm PP (7N10) — no item-specific location source identified
+- 5.45x39mm PS (7N6) — no item-specific location source identified
+- 5.45x39mm US (7U1) — no item-specific location source identified
+- 5.45x39mm Wolf — no item-specific location source identified
+- 5.56x45mm AP (M855) — no item-specific location source identified
+- 5.56x45mm AP (M855A1) — no item-specific location source identified
+- 5.56x45mm AP (M995) — no item-specific location source identified
+- 5.56x45mm FMJ — no item-specific location source identified
+- 5.56x45mm FMJ (M193) — no item-specific location source identified
+- 5.56x45mm HPBT — no item-specific location source identified
+- 5.56x45mm SP — no item-specific location source identified
+- 5.56x45mm Tracer (M856) — no item-specific location source identified
+- 5.56x45mm Tracer (M856A1) — no item-specific location source identified
+- 7.62x25mm FMJ — no item-specific location source identified
+- 7.62x25mm Pst — no item-specific location source identified
+- 7.62x25mm PT — no item-specific location source identified
+- 7.62x39 BZ (57-BZ-231) — no item-specific location source identified
+- 7.62x39mm BP (7N23) — no item-specific location source identified
+- 7.62x39mm FMJ — no item-specific location source identified
+- 7.62x39mm PP (7N27) — no item-specific location source identified
+- 7.62x39mm PS (57-N-231C) — no item-specific location source identified
+- 7.62x39mm SP — no item-specific location source identified
+- 7.62x39mm Tracer (57-N-231P) — no item-specific location source identified
+- 7.62x39mm US — no item-specific location source identified
+- 7.62x51mm AP (M61) — no item-specific location source identified
+- 7.62x51mm FMJ (M80) — no item-specific location source identified
+- 7.62x51mm FMJ (M80A1) — no item-specific location source identified
+- 7.62x51mm HPBT — no item-specific location source identified
+- 7.62x51mm Tracer (M62) — no item-specific location source identified
+- 7.62x54R AP (7N13) — no item-specific location source identified
+- 7.62x54R LPS (57-N-323S) — no item-specific location source identified
+- 7.62x54R Sniper Round (7N1) — no item-specific location source identified
+- 7.62x54R Tracer (T-46M) — no item-specific location source identified
+- 7.65 Browning FMJ — no item-specific location source identified
+- 7.65 Browning JHP — no item-specific location source identified
+- 7.65 Browning Xtreme Defender — no item-specific location source identified
+- 9x19mm FMJ — no item-specific location source identified
+- 9x19mm HP — no item-specific location source identified
+- 9x19mm Libra Snail — no item-specific location source identified
+- 9x19mm Tracer — no item-specific location source identified
+- 9x19mm Xtreme Penetrator +P — no item-specific location source identified
+- A102 Key — unlock metadata only; no reviewed spawn
+- A103 Key — unlock metadata only; no reviewed spawn
+- A208 Key — unlock metadata only; no reviewed spawn
+- A210 Key — existing location reference
+- Airport Storage Shed Key — unlock metadata only; no reviewed spawn
+- Ban Khamphet House Key — unlock metadata only; no reviewed spawn
+- Ban Pa Elder's House Key — unlock metadata only; no reviewed spawn
+- Ban Pa Elder's Room Key — unlock metadata only; no reviewed spawn
+- Ban Pa Fishing Hut Key — unlock metadata only; no reviewed spawn
+- Ban Pa Warehouse Key — unlock metadata only; no reviewed spawn
+- Ban Phouphienge Room Key — unlock metadata only; no reviewed spawn
+- Blue Lagoon Office Storage Key — unlock metadata only; no reviewed spawn
+- Blue Lagoon Restaurant Storage Key — unlock metadata only; no reviewed spawn
+- Blue Lagoon Shack Key — unlock metadata only; no reviewed spawn
+- C101 Key — unlock metadata only; no reviewed spawn
+- C108 Key — unlock metadata only; no reviewed spawn
+- Cement Factory Storage Key — unlock metadata only; no reviewed spawn
+- Construction Site Storage Key — unlock metadata only; no reviewed spawn
+- Dongphou Hiking Camp Cottage Key — unlock metadata only; no reviewed spawn
+- Fanny Paradise Office Key — unlock metadata only; no reviewed spawn
+- Fort Narith Air Traffic Control Tower Key — unlock metadata only; no reviewed spawn
+- Fort Narith Dumping Ground Storage Shed Key — unlock metadata only; no reviewed spawn
+- Fort Narith Garage Office Key — unlock metadata only; no reviewed spawn
+- Fort Narith HQ Archive Key — unlock metadata only; no reviewed spawn
+- Fort Narith HQ Reception Storage Key Card — unlock metadata only; no reviewed spawn
+- Fort Narith HQ Storage Room Key — unlock metadata only; no reviewed spawn
+- Fort Narith Infirmary ICU Key — unlock metadata only; no reviewed spawn
+- Fort Narith Motel Makeshift Armory Key — unlock metadata only; no reviewed spawn
+- Fort Narith Operations Room Key Card — unlock metadata only; no reviewed spawn
+- Fort Narith Outskirts Makeshift Armory Key — unlock metadata only; no reviewed spawn
+- Fort Narith Shooting Range Office Key — unlock metadata only; no reviewed spawn
+- Golf Club Storage Key — unlock metadata only; no reviewed spawn
+- Hangar 03 Key — unlock metadata only; no reviewed spawn
+- Hidden Fields 02 Hut Key — unlock metadata only; no reviewed spawn
+- Hidden Fields 03 Hut Key — unlock metadata only; no reviewed spawn
+- Hotel Supply Closet Key Card — unlock metadata only; no reviewed spawn
+- House by the Pond Key — unlock metadata only; no reviewed spawn
+- Hunter's Paradise Makeshift Motel Armory Key — unlock metadata only; no reviewed spawn
+- Hunter's Paradise Motel Room 102 Key — unlock metadata only; no reviewed spawn
+- Hunter's Paradise Shooting Lines Storage Key — unlock metadata only; no reviewed spawn
+- Hunter's Paradise Weapon Storage Key — unlock metadata only; no reviewed spawn
+- Hunter’s Paradise Bunker Key — unlock metadata only; no reviewed spawn
+- Hunter’s Paradise Motel Room 101 Key — unlock metadata only; no reviewed spawn
+- Hunter’s Paradise Weapon Storage Key — unlock metadata only; no reviewed spawn
+- Inthavong Farm Shed Key — unlock metadata only; no reviewed spawn
+- Khamhao Rice Depot Room Key — unlock metadata only; no reviewed spawn
+- Khonwan Village House Key — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Doctor's Office Key — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Lumberyard Maintenance Room Key — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Marketplace Broom Closet Key — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Marketplace Office Key — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Marketplace Storeroom Key — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Mayor's Mansion Room Key — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Motel Room Key — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Occupied Villa Bedroom Key — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Restaurant Storage Key — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Town Hall Finance Department Key Card — unlock metadata only; no reviewed spawn
+- Kiu Vongsa UNLRA Office Key — unlock metadata only; no reviewed spawn
+- LAF Radio Tower Room Key — unlock metadata only; no reviewed spawn
+- Makeshift Bandit Lookout Key — unlock metadata only; no reviewed spawn
+- Midnight Sapphire Employee Housing Office Key — unlock metadata only; no reviewed spawn
+- Midnight Sapphire Hotel "Party Room" Key — unlock metadata only; no reviewed spawn
+- Midnight Sapphire Hotel Office Key — unlock metadata only; no reviewed spawn
+- Nam Thaven Doctor's Office Key — unlock metadata only; no reviewed spawn
+- Nam Thaven Lumberyard Maintenance Room Key — unlock metadata only; no reviewed spawn
+- Nam Thaven Marketplace Broom Closet Key — unlock metadata only; no reviewed spawn
+- Nam Thaven Marketplace Office Key — unlock metadata only; no reviewed spawn
+- Nam Thaven Marketplace Storeroom Key — unlock metadata only; no reviewed spawn
+- Nam Thaven Motel Room Key — unlock metadata only; no reviewed spawn
+- Nam Thaven Occupied Villa Bedroom Key — unlock metadata only; no reviewed spawn
+- Nam Thaven Restaurant Storage Key — unlock metadata only; no reviewed spawn
+- Nam Thaven Town Hall Finance Department Key Card — unlock metadata only; no reviewed spawn
+- Nam Thaven UNLRA Office Key — unlock metadata only; no reviewed spawn
+- Pha Lang Airfield Meeting Room Key — unlock metadata only; no reviewed spawn
+- Pha Lang Airfield Storage Office Key — unlock metadata only; no reviewed spawn
+- Pha Lang Doctor's Office Key — unlock metadata only; no reviewed spawn
+- Pha Lang Lumberyard Maintenance Room Key — unlock metadata only; no reviewed spawn
+- Pha Lang Marketplace Broom Closet Key — unlock metadata only; no reviewed spawn
+- Pha Lang Marketplace Office Key — unlock metadata only; no reviewed spawn
+- Pha Lang Marketplace Storeroom Key — unlock metadata only; no reviewed spawn
+- Pha Lang Motel Room Key — unlock metadata only; no reviewed spawn
+- Pha Lang Occupied Villa Bedroom Key — unlock metadata only; no reviewed spawn
+- Pha Lang Restaurant Storage Key — unlock metadata only; no reviewed spawn
+- Pha Lang Town Hall Finance Department Key Card — unlock metadata only; no reviewed spawn
+- Pha Lang UNLRA Office Key — unlock metadata only; no reviewed spawn
+- Phouarun Restaurant Attic Room Key — unlock metadata only; no reviewed spawn
+- Phousai Village House Key — unlock metadata only; no reviewed spawn
+- Pier Storage Key — unlock metadata only; no reviewed spawn
+- PLA Shed — unlock metadata only; no reviewed spawn
+- Sawmill Office Key — unlock metadata only; no reviewed spawn
+- Sawmill Office Storage Room Key — unlock metadata only; no reviewed spawn
+- Sawmill Storage Shed Key — unlock metadata only; no reviewed spawn
+- Sawmill Toilet Key — unlock metadata only; no reviewed spawn
+- SC Case — unlock metadata only; no reviewed spawn
+- School Room Key — unlock metadata only; no reviewed spawn
+- Siang Radio Station Room Key — unlock metadata only; no reviewed spawn
+- Small Marketplace House Key — unlock metadata only; no reviewed spawn
+- Sunset Chalet Cottage Key — unlock metadata only; no reviewed spawn
+- Sunset Chalet Firearms Case Key — unlock metadata only; no reviewed spawn
+- Tiger Bay Central Armory Card — unlock metadata only; no reviewed spawn
+- Tiger Bay Outskirts Garage Key — unlock metadata only; no reviewed spawn
+- Tiger Bay Trade Depot Office Key — unlock metadata only; no reviewed spawn
+- Toto Hardware Storage Key — unlock metadata only; no reviewed spawn
+- Turncoat's House Key — unlock metadata only; no reviewed spawn
+- UNLRA Equipment Container Key — unlock metadata only; no reviewed spawn
+- UNLRA HQ Office Key Card — unlock metadata only; no reviewed spawn
+- UNLRA Medical Container Key — unlock metadata only; no reviewed spawn
+- UNLRA Quarantine Key — unlock metadata only; no reviewed spawn
+- Villa Anna Jana Key — unlock metadata only; no reviewed spawn
+- Villa Elena Garage Key — unlock metadata only; no reviewed spawn
+- Villa Katherine Key — unlock metadata only; no reviewed spawn
+- Villa Luisa Key — unlock metadata only; no reviewed spawn
+- Villa Lusia Key — unlock metadata only; no reviewed spawn
+- Villa Marta Monica Garage Key — unlock metadata only; no reviewed spawn
+- Villa Vongphet Room Key — unlock metadata only; no reviewed spawn
+- YBL-1 Bedroom Key — unlock metadata only; no reviewed spawn
+- YBL-1 Corridor D Storage Room Key — unlock metadata only; no reviewed spawn
+- YBL-1 Generator Room Key — unlock metadata only; no reviewed spawn
+- YBL-1 Maintenance Door Key — unlock metadata only; no reviewed spawn
+- YBL-1 Office 02 Key — unlock metadata only; no reviewed spawn
+- YBL-1 Office Key 01 — unlock metadata only; no reviewed spawn
+- YBL-1 Weapon Storage Key — unlock metadata only; no reviewed spawn
+- Fort Narith HQ Reception Storage Key Card — unlock metadata only; no reviewed spawn
+- Fort Narith Operations Room Key Card — unlock metadata only; no reviewed spawn
+- Hotel Supply Closet Key Card — unlock metadata only; no reviewed spawn
+- Kiu Vongsa Town Hall Finance Department Key Card — unlock metadata only; no reviewed spawn
+- Nam Thaven Town Hall Finance Department Key Card — unlock metadata only; no reviewed spawn
+- Pha Lang Town Hall Finance Department Key Card — unlock metadata only; no reviewed spawn
+- UNLRA HQ Office Key Card — unlock metadata only; no reviewed spawn
