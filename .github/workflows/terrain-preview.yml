@@ -1,0 +1,14 @@
+name: Terrain preview
+on: workflow_dispatch
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install Pillow
+          python -c "from PIL import Image; im=Image.open('lamang-05-terrain.webp'); im.thumbnail((800,400)); im.convert('RGB').save('terrain-preview.jpg',quality=80)"
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Generate temporary terrain preview
+          file_pattern: terrain-preview.jpg
