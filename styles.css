@@ -75,3 +75,10 @@ article.simple-item{grid-template-rows:auto 1fr}
 #items>article:has(.progress-controls) .item-body .loot-indicator{display:none}
 #items>article .progress-controls{bottom:4px;right:8px;gap:4px}
 #items>article .progress-controls button{min-height:22px;min-width:24px;padding:0 4px;line-height:1}
+
+/* Reserve a separate footer for quest quantity controls. */
+#items{grid-auto-rows:160px}
+#items>article,#items>article.simple-item{height:160px;min-height:160px}
+#items>article:has(.progress-controls) .item-body{padding-bottom:28px;overflow:hidden}
+#items>article:has(.progress-controls) .item-body .meta{display:none}
+#items>article .progress-controls{bottom:7px;right:10px;z-index:1}
