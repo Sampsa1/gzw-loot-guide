@@ -24,30 +24,22 @@ function openLootMap(item){
  // the same game-coordinate bounds used for finds and coordinate selection.
  const grid={left:110,right:220,top:gameToMap(110,170).y,bottom:gameToMap(110,115).y};
  const gridLayer=el("g",{class:"loot-map-grid","pointer-events":"none"});svg.append(gridLayer);
- // One game-grid cell per unit. Minor lines appear only after zooming.
- for(let x=grid.left+1;x<grid.right;x++){
-  if(x%10===0)continue;
-  gridLayer.append(el("line",{class:"loot-map-grid-minor",x1:x,x2:x,y1:grid.top,y2:grid.bottom,stroke:"currentColor","stroke-opacity":x%5===0?".20":".12","stroke-width":x%5===0?".12":".06",style:"display:none"}));
+ // Five-cell overview grid, with individual game cells revealed on zoom.
+ for(let x=grid.left;x<=grid.right;x++){
+  const major=x%5===0,ten=x%10===0;
+  gridLayer.append(el("line",{class:major?"loot-map-grid-major":"loot-map-grid-minor",x1:x,x2:x,y1:grid.top,y2:grid.bottom,stroke:"#e2e8ce","stroke-opacity":ten?".28":major?".22":".10","stroke-width":ten?".12":major?".09":".045",...(major?{}:{style:"display:none"})}));
+  if(major){const t=el("text",{x:x+.15,y:grid.top+1.1,"font-size":".8",fill:"#e2e8ce","fill-opacity":".8"});t.textContent=x;gridLayer.append(t);}
  }
- for(let gy=116;gy<170;gy++){
-  if(gy%10===0)continue;
-  const y=gameToMap(110,gy).y;
-  gridLayer.append(el("line",{class:"loot-map-grid-minor",x1:grid.left,x2:grid.right,y1:y,y2:y,stroke:"currentColor","stroke-opacity":gy%5===0?".20":".12","stroke-width":gy%5===0?".12":".06",style:"display:none"}));
- }
- for(let x=grid.left;x<=grid.right;x+=10){
-  gridLayer.append(el("line",{x1:x,x2:x,y1:grid.top,y2:grid.bottom,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));
-  const t=el("text",{x:x+.3,y:grid.top+1.6,"font-size":"1.1",fill:"currentColor","fill-opacity":".75"});t.textContent=x;gridLayer.append(t);
- }
- for(let gy=120;gy<=170;gy+=10){
-  const y=gameToMap(110,gy).y;
-  gridLayer.append(el("line",{x1:grid.left,x2:grid.right,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));
-  const t=el("text",{class:"loot-map-grid-y-label",x:grid.left+.4,y:y+.8,"font-size":"1.1",fill:"currentColor","fill-opacity":".75"});t.textContent=gy;gridLayer.append(t);
+ for(let gy=115;gy<=170;gy++){
+  const major=gy%5===0,ten=gy%10===0,y=gameToMap(110,gy).y;
+  gridLayer.append(el("line",{class:major?"loot-map-grid-major":"loot-map-grid-minor",x1:grid.left,x2:grid.right,y1:y,y2:y,stroke:"#e2e8ce","stroke-opacity":ten?".28":major?".22":".10","stroke-width":ten?".12":major?".09":".045",...(major?{}:{style:"display:none"})}));
+  if(major){const t=el("text",{class:"loot-map-grid-y-label",x:grid.left+.15,y:y+.7,"font-size":".8",fill:"#e2e8ce","fill-opacity":".8"});t.textContent=gy;gridLayer.append(t);}
  }
  // Local labels remain visible when the outer grid labels are off-screen.
  for(let x=115;x<220;x+=5){
   for(let gy=120;gy<170;gy+=5){
    const major=x%10===0&&gy%10===0;
-   const t=el("text",{class:major?"loot-map-grid-label-10":"loot-map-grid-label-5",x:x+.15,y:gameToMap(x,gy).y+.65,"font-size":major?".8":".65",fill:"currentColor","fill-opacity":".85",stroke:"none",style:"display:none"});t.textContent=x+","+gy;gridLayer.append(t);
+   const t=el("text",{class:major?"loot-map-grid-label-10":"loot-map-grid-label-5",x:x+.15,y:gameToMap(x,gy).y+.65,"font-size":major?".8":".65",fill:"#e2e8ce","fill-opacity":".85",stroke:"none",style:"display:none"});t.textContent=x+","+gy;gridLayer.append(t);
   }
  }
  gridLayer.append(el("rect",{x:grid.left,y:grid.top,width:grid.right-grid.left,height:grid.bottom-grid.top,fill:"none",stroke:"currentColor","stroke-opacity":".18","stroke-width":".12"}));
