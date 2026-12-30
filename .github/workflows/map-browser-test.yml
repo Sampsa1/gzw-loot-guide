@@ -47,7 +47,7 @@ jobs:
                 if(Math.hypot(actualX-px,actualY-py)>10)throw Error('Terrain calibration mismatch '+[gx,gy,actualX,actualY]);
               }
               const grid=await dialog.locator('.loot-map-grid-y-label').allTextContents();
-              if(JSON.stringify(grid)!==JSON.stringify(['120','130','140','150','160','170']))throw Error('Incorrect game Y grid: '+grid);
+              if(JSON.stringify(grid)!==JSON.stringify(['100','110','120','130','140','150','160','170']))throw Error('Incorrect game Y grid: '+grid);
               console.log('Terrain:',terrain,'game Y grid:',grid);
               await dialog.locator('.loot-map-places text').first().waitFor();
               const labels=await dialog.locator('.loot-map-places text').evaluateAll(nodes=>nodes.map(n=>({name:n.textContent,x:+n.getAttribute('x'),y:+n.getAttribute('y')})));
