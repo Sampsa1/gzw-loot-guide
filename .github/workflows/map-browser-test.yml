@@ -39,7 +39,7 @@ jobs:
               await page.getByRole('button',{name:/Kartta|Map/}).click();
               const dialog=page.getByRole('dialog');
               await dialog.waitFor();
-              const terrain=await dialog.locator('.loot-map-terrain').evaluate(img=>({loaded:img.complete&&img.naturalWidth>0,width:img.naturalWidth,height:img.naturalHeight}));
+              const terrain=await dialog.locator('.loot-map-terrain').evaluate(async img=>{const probe=new Image();probe.src=img.getAttribute('href');await probe.decode();return {loaded:true,width:probe.naturalWidth,height:probe.naturalHeight};});
               if(!terrain.loaded||terrain.width/terrain.height!==2)throw Error('Terrain failed to load or is not 2:1: '+JSON.stringify(terrain));
               const grid=await dialog.locator('.loot-map-grid-y-label').allTextContents();
               if(JSON.stringify(grid)!==JSON.stringify(['120','130','140','150','160','170']))throw Error('Incorrect game Y grid: '+grid);
