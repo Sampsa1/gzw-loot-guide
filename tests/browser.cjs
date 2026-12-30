@@ -101,9 +101,8 @@ const assert = require('node:assert/strict');
     const wood=cards.filter({has:page.getByRole('heading',{name:'Wood',exact:true})});
     assert.equal(await wood.count(), 1);
     assert.match(await wood.innerText(), /Hideout total: 7/);
-    const progress = wood.locator('.progress-button');
-    assert.equal(await progress.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>=92&&r.height<48&&getComputedStyle(e).whiteSpace==='nowrap';}),true,'Progress button must fit on one line');
-    await progress.click();
+    const woodProgress=wood.locator('.progress-controls');
+    for(let i=1;i<=7;i++){await wood.locator('.progress-controls button').last().click();assert.match(await wood.locator('.progress-controls').innerText(),new RegExp(i+' / 7'));}
     assert.equal(await wood.locator('strong').innerText(), 'MARKED COMPLETE');
     await page.route('**/rest/v1/loot_reports?*',route=>route.fulfill({json:[{id:1,item_name:'Test pin',x:165,y:142.5,notes:'Test'}]}));
     await page.locator('button[aria-haspopup="dialog"]').filter({hasText:/Kartta|Map/}).click();
