@@ -1,5 +1,8 @@
 name: Terrain preview
-on: workflow_dispatch
+on:
+  push:
+    paths:
+      - '.github/workflows/terrain-preview.yml'
 jobs:
   preview:
     runs-on: ubuntu-latest
