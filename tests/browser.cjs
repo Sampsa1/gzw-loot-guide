@@ -111,7 +111,10 @@ const assert = require('node:assert/strict');
     await page.locator('#q').fill('Wood');
     const wood=cards.filter({has:page.getByRole('heading',{name:'Wood',exact:true})});
     assert.equal(await wood.count(), 1);
-    assert.match(await wood.innerText(), /Hideout total: 7/);
+    await wood.click();
+    assert.match(await page.locator('dialog[open]').innerText(), /Total hideout requirement/);
+    assert.match(await page.locator('dialog[open]').innerText(), /7 ×/);
+    await page.keyboard.press('Escape');
     const woodProgress=wood.locator('.progress-controls');
     for(let i=1;i<=7;i++){await wood.locator('.progress-controls button').last().click();assert.match(await wood.locator('.progress-controls').innerText(),new RegExp(i+' / 7'));}
     assert.equal(await wood.locator('strong').innerText(), 'MARKED COMPLETE');
