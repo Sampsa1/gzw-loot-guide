@@ -127,7 +127,7 @@ const assert = require('node:assert/strict');
     const map=page.locator('.loot-map-dialog');
     assert.equal(await map.isVisible(),true);
     const mapFrame=map.locator('svg');
-    assert.deepEqual(await mapFrame.locator('.loot-map-grid-y').allTextContents(),['165','155','145','135','125','115'],'Grid labels must align with game coordinates');
+    assert.deepEqual(await mapFrame.locator('.loot-map-grid-y').allTextContents(),['120','130','140','150','160','170'],'Grid labels must align with game coordinates');
     assert.equal(await mapFrame.getAttribute('viewBox'),'110 115 110 55','Map must open at full extent');
     assert.equal(await mapFrame.count(),1);
     const terrain=mapFrame.locator('image');
