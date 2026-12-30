@@ -66,7 +66,7 @@ const assert = require('node:assert/strict');
     assert.match(await cards.first().locator('.progress-controls').innerText(), /0 \/ 3/);
     await page.locator('#q').fill('');await page.locator('#mode').selectOption('needed');
     assert.ok(await cards.count()>0);await page.locator('#mode').selectOption('located');assert.ok(await cards.count()>0);
-    await page.locator('#mode').selectOption('exact');assert.ok(await cards.count()>0);await page.locator('#mode').selectOption('');
+    await page.locator('#mode').selectOption('exact');assert.ok(await cards.count()>0);await page.locator('#lootCity').selectOption('Tiger Bay');assert.ok(await cards.count()>0);await page.locator('#lootCity').selectOption('');
 
     await cards.first().locator('.favorite-star').click();
     await page.locator('#clearSearch').click();
