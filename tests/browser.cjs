@@ -25,7 +25,7 @@ const assert = require('node:assert/strict');
     await page.addInitScript(() => { const append=Element.prototype.append; Element.prototype.append=function(...args){if(this.id==='items' && !window.firstCatalogCount)window.firstCatalogCount=document.querySelector('#count').textContent;return append.apply(this,args);}; });
     await page.reload();
     await ready(page);
-    assert.match(await page.evaluate(()=>window.firstCatalogCount), /1[,.]?0\\d{2,}|9\\d{2}/);
+    assert.match(await page.evaluate(()=>window.firstCatalogCount), /1[,.]?0\d{2,}|9\d{2}/);
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
     await page.locator('summary').click();
     await page.getByRole('button',{name:'Nykyinen teema'}).click();
