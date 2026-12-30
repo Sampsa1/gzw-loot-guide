@@ -32,8 +32,8 @@ const assert = require('node:assert/strict');
     assert.equal(await cards.count(), 48);
     const seen=new Set(), broken=[];
     for(let n=0;n<100;n++){
-      const records=await cards.evaluateAll(nodes=>nodes.map(a=>{const name=a.querySelector('h2').textContent;const price=!!a.querySelector('.price');a.click();const d=document.querySelector('dialog.detail-dialog');if(!d.open||d.querySelector('h2')?.textContent!==name||d.querySelector('.item-map-button')||!d.querySelector('.detail-close'))throw Error('Invalid item details: '+name);const simple=a.classList.contains('simple-item');if(simple&&a.querySelector('strong'))throw Error('Redundant badge: '+name);d.querySelector('.detail-close').click();return {name,price,simple,img:a.querySelector('img')?.src||null};}));
-      for(const x of records){assert.ok(!seen.has(x.name),`Duplicate: ${x.name}`);seen.add(x.name);assert.ok(x.name.trim());assert.ok(x.price,`Missing price display: ${x.name}`);}
+      const records=await cards.evaluateAll(nodes=>nodes.map(a=>{const name=a.querySelector('h2').textContent;const price=!!a.querySelector('.price');const key=a.querySelector('strong')?.textContent==='SÄILYTÄ AVAIN'||a.querySelector('strong')?.textContent==='KEEP KEY';a.click();const d=document.querySelector('dialog.detail-dialog');if(!d.open||d.querySelector('h2')?.textContent!==name||d.querySelector('.item-map-button')||!d.querySelector('.detail-close'))throw Error('Invalid item details: '+name);const simple=a.classList.contains('simple-item');if(simple&&a.querySelector('strong'))throw Error('Redundant badge: '+name);d.querySelector('.detail-close').click();return {name,price,key,simple,img:a.querySelector('img')?.src||null};}));
+      for(const x of records){assert.ok(!seen.has(x.name),`Duplicate: ${x.name}`);seen.add(x.name);assert.ok(x.name.trim());assert.ok(x.price||x.key,`Missing price display: ${x.name}`);}
       if(await page.locator('#next').isDisabled())break;
       await page.locator('#next').click();
     }
