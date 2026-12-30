@@ -137,20 +137,3 @@ const themeSetup=setup;setup=function(){themeSetup();updateTheme();};
 const oldProgressLabel=tr;const progressSetup=setup;setup=function(){progressSetup();const o=[...mode.options].find(o=>o.value==="done");if(o)o.textContent=tr("Valmiiksi merkityt (oma seuranta)","Marked complete (personal tracking)");};setup();
 const explainProgress=document.createElement("p");explainProgress.textContent=tr("Kerätty = oma muistilista. Käytä vasta, kun olet itse kerännyt tai käyttänyt tarvittavat tavarat. Ei muuta pelin tehtäviä eikä tarkoita, että ylimääräiset kannattaa myydä.","Mark complete is a personal checklist only. Use it after collecting or using the items you need. It does not change game progress or mean that extras are safe to sell.");settings.append(explainProgress);
 
-/* Pack variable-height cards without changing their reading order. */
-const cardGrid=document.querySelector('#items');
-let packFrame=0;
-function packCards(){
-  packFrame=0;
-  const cards=[...cardGrid.querySelectorAll('article')];
-  for(const card of cards){
-    const span=Math.ceil((card.offsetHeight+8)/10);
-    if(card.style.gridRowEnd!=='span '+span)card.style.gridRowEnd='span '+span;
-  }
-}
-function schedulePack(){if(!packFrame)packFrame=requestAnimationFrame(packCards);}
-const cardResize=new ResizeObserver(schedulePack);
-const unpackedDraw=draw;
-draw=function(){unpackedDraw();for(const card of cardGrid.querySelectorAll('article'))cardResize.observe(card);schedulePack();};
-for(const card of cardGrid.querySelectorAll('article'))cardResize.observe(card);
-schedulePack();
