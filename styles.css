@@ -53,21 +53,15 @@ article.simple-item{grid-template-rows:auto 1fr}
 
 .progress-controls{display:flex;align-items:center;gap:.45rem;white-space:nowrap;margin:.35rem 0}.progress-controls button{min-width:2rem;min-height:2rem;padding:.2rem .5rem}.progress-controls span{font-variant-numeric:tabular-nums;min-width:3rem;text-align:center}.priority{font-weight:600}.loot-indicator{font-size:.85em}
 
-/* Compact cards: content determines height; empty key bodies take no space. */
-#items{align-items:start}
-article,article.simple-item{grid-template-rows:auto auto auto;min-height:0;padding:12px;align-content:start}
-article>img,article>.item-icon{grid-row:1 / span 2;width:52px;height:52px}
-article h2{margin-bottom:5px}
-article .item-body{margin-top:7px}
-article .item-body:empty{display:none}
-article .item-body p{margin-bottom:5px}
-article .item-body p:last-child{margin-bottom:0}
 
-#items{grid-auto-rows:2px;row-gap:8px;align-items:start}
-#items>article{align-self:start}
-
-/* Uniform catalog tiles, with bounded text and equal rows. */
-#items{grid-auto-rows:auto;align-items:stretch}
-#items>article,#items>article.simple-item{height:240px;min-height:240px;align-self:stretch;overflow:hidden;grid-template-rows:auto auto 1fr;box-sizing:border-box}
-#items>article .item-body{overflow:hidden}
-#items>article .item-body p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* Compact, equal-height catalog cards. */
+#items{grid-auto-rows:180px;align-items:stretch}
+#items>article,#items>article.simple-item{height:180px;min-height:180px;box-sizing:border-box;padding:10px 12px;grid-template-rows:auto auto 1fr;align-self:stretch;overflow:hidden}
+#items>article>img,#items>article>.item-icon{width:48px;height:48px;grid-row:1 / span 2}
+#items>article h2{margin-bottom:4px}
+#items>article .item-body{margin-top:5px;overflow:hidden}
+#items>article .item-body p{margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#items>article .progress-controls{position:absolute;right:10px;bottom:7px;margin:0;background:var(--panel)}
+#items>article .progress-controls button{min-width:28px;min-height:26px;padding:2px 6px}
+#items>article:has(.progress-controls) .item-body{padding-bottom:30px}
+#items>article:has(.progress-controls) .item-body .loot-indicator{display:none}
