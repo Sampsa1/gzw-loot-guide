@@ -41,6 +41,11 @@ jobs:
               await dialog.waitFor();
               const terrain=await dialog.locator('.loot-map-terrain').evaluate(async img=>{const probe=new Image();probe.src=img.getAttribute('href');await probe.decode();return {loaded:true,width:probe.naturalWidth,height:probe.naturalHeight};});
               if(!terrain.loaded||terrain.width/terrain.height!==2)throw Error('Terrain failed to load or is not 2:1: '+JSON.stringify(terrain));
+              const bounds=await dialog.locator('.loot-map-terrain').evaluate(img=>Object.fromEntries(['x','y','width','height'].map(k=>[k,+img.getAttribute(k)])));
+              for(const [gx,gy,px,py] of [[143,129,270,245],[198,130,535,250],[171,166,400,55]]){
+                const actualX=(gx-bounds.x)/bounds.width*800, actualY=(285-gy-bounds.y)/bounds.height*400;
+                if(Math.hypot(actualX-px,actualY-py)>10)throw Error('Terrain calibration mismatch '+[gx,gy,actualX,actualY]);
+              }
               const grid=await dialog.locator('.loot-map-grid-y-label').allTextContents();
               if(JSON.stringify(grid)!==JSON.stringify(['120','130','140','150','160','170']))throw Error('Incorrect game Y grid: '+grid);
               console.log('Terrain:',terrain,'game Y grid:',grid);
