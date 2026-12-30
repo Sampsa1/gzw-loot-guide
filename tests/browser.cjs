@@ -51,6 +51,7 @@ const assert = require('node:assert/strict');
     assert.equal(await cards.first().locator('h2').innerText(), first);
 
     await page.locator('#q').fill('Graphics Card');
+    await page.waitForFunction(()=>document.querySelectorAll('#items article').length===1);
     assert.equal(await cards.count(), 1);
     assert.equal(await cards.first().locator('h2').innerText(), 'Graphics Card');
     await cards.first().click();
