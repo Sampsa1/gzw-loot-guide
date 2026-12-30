@@ -65,3 +65,9 @@ article .item-body p:last-child{margin-bottom:0}
 
 #items{grid-auto-rows:2px;row-gap:8px;align-items:start}
 #items>article{align-self:start}
+
+/* Uniform catalog tiles, with bounded text and equal rows. */
+#items{grid-auto-rows:auto;align-items:stretch}
+#items>article,#items>article.simple-item{height:240px;min-height:240px;align-self:stretch;overflow:hidden;grid-template-rows:auto auto 1fr;box-sizing:border-box}
+#items>article .item-body{overflow:hidden}
+#items>article .item-body p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
