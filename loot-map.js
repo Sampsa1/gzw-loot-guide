@@ -20,8 +20,20 @@ function openLootMap(item){
  function clamp(){cx=Math.max(90+width()/2,Math.min(250-width()/2,cx));cy=Math.max(110+height()/2,Math.min(185-height()/2,cy));}
  function render(){hideHover();clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);for(const m of visibleMarkers){m.node.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${1/zoom})`);}if(typeof updateDraft==="function")updateDraft();const labels=svg.querySelector(".loot-map-places");if(labels)labels.style.display=zoom>=4?"none":"";}
  function el(tag,attrs){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;}
- for(let x=90;x<=250;x+=10){svg.append(el("line",{x1:x,x2:x,y1:110,y2:185,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:x,y:112.2,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=x;svg.append(t);}
- for(let gy=100;gy<=170;gy+=10){const y=gameToMap(110,gy).y;svg.append(el("line",{x1:90,x2:250,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{class:"loot-map-grid-y-label",x:90.4,y:y+.5,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=gy;svg.append(t);}
+ // The terrain extends beyond the playable game grid. Keep the grid inside
+ // the same game-coordinate bounds used for finds and coordinate selection.
+ const grid={left:110,right:220,top:gameToMap(110,170).y,bottom:gameToMap(110,115).y};
+ const gridLayer=el("g",{class:"loot-map-grid","pointer-events":"none"});svg.append(gridLayer);
+ for(let x=grid.left;x<=grid.right;x+=10){
+  gridLayer.append(el("line",{x1:x,x2:x,y1:grid.top,y2:grid.bottom,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));
+  const t=el("text",{x:x+.3,y:grid.top+1.6,"font-size":"1.1",fill:"currentColor","fill-opacity":".75"});t.textContent=x;gridLayer.append(t);
+ }
+ for(let gy=120;gy<=170;gy+=10){
+  const y=gameToMap(110,gy).y;
+  gridLayer.append(el("line",{x1:grid.left,x2:grid.right,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));
+  const t=el("text",{class:"loot-map-grid-y-label",x:grid.left+.4,y:y+.8,"font-size":"1.1",fill:"currentColor","fill-opacity":".75"});t.textContent=gy;gridLayer.append(t);
+ }
+ gridLayer.append(el("rect",{x:grid.left,y:grid.top,width:grid.right-grid.left,height:grid.bottom-grid.top,fill:"none",stroke:"currentColor","stroke-opacity":".18","stroke-width":".12"}));
  const status=document.createElement("p");status.className="loot-map-item-source";
  const placeLayer=el("g",{class:"loot-map-places","aria-hidden":"true","pointer-events":"none"});svg.append(placeLayer);
  // Place positions are shared with the admin editor.
