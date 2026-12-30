@@ -52,3 +52,13 @@ button.progress-button{display:inline-flex;flex-direction:row;align-items:center
 article.simple-item{grid-template-rows:auto 1fr}
 
 .progress-controls{display:flex;align-items:center;gap:.45rem;white-space:nowrap;margin:.35rem 0}.progress-controls button{min-width:2rem;min-height:2rem;padding:.2rem .5rem}.progress-controls span{font-variant-numeric:tabular-nums;min-width:3rem;text-align:center}.priority{font-weight:600}.loot-indicator{font-size:.85em}
+
+/* Compact cards: content determines height; empty key bodies take no space. */
+#items{align-items:start}
+article,article.simple-item{grid-template-rows:auto auto auto;min-height:0;padding:12px;align-content:start}
+article>img,article>.item-icon{grid-row:1 / span 2;width:52px;height:52px}
+article h2{margin-bottom:5px}
+article .item-body{margin-top:7px}
+article .item-body:empty{display:none}
+article .item-body p{margin-bottom:5px}
+article .item-body p:last-child{margin-bottom:0}
