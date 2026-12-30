@@ -56,6 +56,17 @@ const assert = require('node:assert/strict');
     assert.match(await dialog.innerText(), /Graphics Card/);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('dialog[open]').count(), 0);
+    const progress=cards.first().locator('.progress-controls');
+    assert.match(await progress.innerText(), /0 \/ 3/);
+    await progress.getByRole('button',{name:'Lisää Graphics Card'}).click();
+    assert.match(await cards.first().locator('.progress-controls').innerText(), /1 \/ 3/);
+    await page.reload();await ready(page);await page.locator('#q').fill('Graphics Card');
+    assert.match(await cards.first().locator('.progress-controls').innerText(), /1 \/ 3/);
+    await cards.first().locator('.progress-controls').getByRole('button',{name:'Vähennä Graphics Card'}).click();
+    assert.match(await cards.first().locator('.progress-controls').innerText(), /0 \/ 3/);
+    await page.locator('#q').fill('');await page.locator('#mode').selectOption('needed');
+    assert.ok(await cards.count()>0);await page.locator('#mode').selectOption('located');assert.ok(await cards.count()>0);
+    await page.locator('#mode').selectOption('exact');assert.ok(await cards.count()>0);await page.locator('#mode').selectOption('');
 
     await cards.first().locator('.favorite-star').click();
     await page.locator('#clearSearch').click();
