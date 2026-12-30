@@ -56,15 +56,15 @@ article.simple-item{grid-template-rows:auto 1fr}
 
 
 /* Compact regular items; tracking cards retain room for controls. */
-#items{grid-auto-rows:132px;align-items:stretch}
-#items>article,#items>article.simple-item{height:132px;min-height:132px;box-sizing:border-box;padding:8px 10px;grid-template-rows:auto auto 1fr;align-self:stretch;overflow:hidden}
+#items{grid-auto-rows:145px;align-items:stretch}
+#items>article,#items>article.simple-item{height:145px;min-height:145px;box-sizing:border-box;padding:8px 10px;grid-template-rows:auto auto 1fr;align-self:stretch;overflow:hidden}
 #items>article>img,#items>article>.item-icon{width:48px;height:48px;grid-row:1 / span 2}
 #items>article.simple-item{grid-template-rows:minmax(48px,auto) auto 1fr}
 #items>article h2{margin-bottom:4px}
 #items>article .item-body{margin-top:3px;overflow:hidden}
 #items>article .item-body p{margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-#items>article:has(.progress-controls){height:160px;min-height:160px}
-#items{grid-auto-rows:auto}
+#items[data-view="quest"],#items[data-view="needed"],#items[data-view="done"]{grid-auto-rows:160px}
+#items[data-view="quest"]>article,#items[data-view="needed"]>article,#items[data-view="done"]>article{height:160px;min-height:160px}
 #items>article:has(.progress-controls) .item-body{padding-bottom:28px}
 #items>article:has(.progress-controls) .item-body .meta{display:none}
 #items>article .progress-controls{position:absolute;bottom:7px;right:10px;z-index:1;margin:0;background:var(--panel)}
