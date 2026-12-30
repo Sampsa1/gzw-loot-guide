@@ -104,7 +104,7 @@ const assert = require('node:assert/strict');
     assert.ok(await mapFrame.locator('.loot-map-marker').count()>=0);
     assert.equal(await mapFrame.evaluate(e=>e.getBoundingClientRect().height>0),true);
     const initialView=await mapFrame.getAttribute('viewBox');
-    await map.getByRole('button',{name:'+'}).click();
+    await map.getByRole('button',{name:'+',exact:true}).click();
     assert.notEqual(await mapFrame.getAttribute('viewBox'),initialView);
     await map.getByRole('button',{name:/Reset|Palauta/}).click();
     const bounds=await mapFrame.boundingBox();
