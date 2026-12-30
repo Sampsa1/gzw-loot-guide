@@ -1,113 +1,114 @@
 # Loot location audit
 
-Koko paikallinen varaluettelo: 495 tavaraa. Tämä on automaattinen kattavuustarkastus, ei 1019 tavaran ulkoinen paikkatutkimus. Tarkat koordinaatit vaativat erillisen lähdevarmennuksen.
+Koko paikallinen varaluettelo: 495 tavaraa. Jokainen rivi luokiteltu erikseen sivuston nykyisten tietojen perusteella. Tämä ei ole pelissä tai ulkoisista lähteistä vahvistettu 1019 tavaran tutkimus. Koordinaatit ovat vain mahdollisia karttaruutuja, eivät tarkkoja spawneja. Avaimen nimi ei osoita sen spawnia.
 
-- Sivuston tavarakohtainen vihje – ei pelissä vahvistettu: 64
-- Ei tavarakohtaista lähdettä: 310
-- Avaimen spawn tarkistamatta: 121
+- Tavarakohtainen vihje: 64
+- Ei tavarakohtaista lähdettä: 269
+- Ryhmäkohtainen vihje: 41
+- Avain – spawn tarkistamatta: 121
 
-| Tavara | Kategoria | Tila | Sivuston nykyinen vihje |
+| Tavara | Kategoria | Tila | Nykyinen vihje |
 |---|---|---|---|
-Acetic Anhydride | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tarkkaa löytöpaikkaa ei ole vahvistettu.
-Ammonium Chloride | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Karttaruutu 197,144. Tarkista lähteen ilmoittama alue.
-Analog Indicator | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Sawmill (125,153): Building Materials Crate tai Tool Box; Midnight Sapphire (175,161): Tool Box; Blue Lagoon (177,129): Building Materials Crate.
-Aniline | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Fort Narith (139,130): Medical Bag; Sawmill (139,138): Military Medical Crate.
-Artillery Ballistic Calculator | Disassembly | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | YBL-1 (142,121): ulkotoimiston sininen pöytä tai alakerran neuvotteluhuoneen pöytä. Myös Sawmillin toimisto (139,144) ja lentokentän penkki (180,157).
-Avionics Processor Board | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Pura Baget-53-31 Onboard Computer. Fort Narith: HQ:n huoltohuone ja viestintähuone, Su-35-halli tai maanalainen asevarasto.
+Acetic Anhydride | Loot | Tavarakohtainen vihje | Tarkkaa löytöpaikkaa ei ole vahvistettu.
+Ammonium Chloride | Loot | Tavarakohtainen vihje | Karttaruutu 197,144. Tarkista lähteen ilmoittama alue.
+Analog Indicator | Loot | Tavarakohtainen vihje | Sawmill (125,153): Building Materials Crate tai Tool Box; Midnight Sapphire (175,161): Tool Box; Blue Lagoon (177,129): Building Materials Crate.
+Aniline | Loot | Tavarakohtainen vihje | Fort Narith (139,130): Medical Bag; Sawmill (139,138): Military Medical Crate.
+Artillery Ballistic Calculator | Disassembly | Tavarakohtainen vihje | YBL-1 (142,121): ulkotoimiston sininen pöytä tai alakerran neuvotteluhuoneen pöytä. Myös Sawmillin toimisto (139,144) ja lentokentän penkki (180,157).
+Avionics Processor Board | Loot | Tavarakohtainen vihje | Pura Baget-53-31 Onboard Computer. Fort Narith: HQ:n huoltohuone ja viestintähuone, Su-35-halli tai maanalainen asevarasto.
 Bone Density Stimulant | Loot | Ei tavarakohtaista lähdettä | 
 Bromopyridine | Loot | Ei tavarakohtaista lähdettä | 
-Burner Head | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Phouarun Restaurant (174,129): keittiön terästyötaso kannettavan kaasupolttimen edessä. Vanha videolähde.
+Burner Head | Loot | Tavarakohtainen vihje | Phouarun Restaurant (174,129): keittiön terästyötaso kannettavan kaasupolttimen edessä. Vanha videolähde.
 Chemical Containment Container | Disassembly | Ei tavarakohtaista lähdettä | 
 Chemical Munitions Container | Disassembly | Ei tavarakohtaista lähdettä | 
-Chemicals | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tarkkaa löytöpaikkaa ei ole vahvistettu; vanha lähdeaineisto liittää tavaran laboratorio- ja varastoympäristöihin, ei tiettyyn karttaruutuun.
+Chemicals | Loot | Tavarakohtainen vihje | Tarkkaa löytöpaikkaa ei ole vahvistettu; vanha lähdeaineisto liittää tavaran laboratorio- ja varastoympäristöihin, ei tiettyyn karttaruutuun.
 Chloroform | Loot | Ei tavarakohtaista lähdettä | 
-Circuit Board | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay Lantel (199,127): tietokonepinojen ympäristö. PC World (198,129): hyllyt ja tiskit. Pelaajat raportoivat löytäneensä molemmista; tarkkaa yksittäistä spawnia ei vahvistettu.
-Citric Acid | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Lakevale Sanctuary / Asylum (184,140): kemian laboratorion metallinen työpöytä valkoisen lasitarjottimen ja sinisten tarjottimien vieressä. Vanha preview.
-Civilian Software | Building | Ei tavarakohtaista lähdettä | 
-CNC Drill Bits | Building | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | YBL-1 (142,121): bunkkerin generaattorin vieressä oleva työkalulaatikko. Tarkka kerros ei tiedossa.
-Complex Glass Electrode | Building | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay – UNLRA HQ:n laboratorio. Fort Narith – infirmaryn toinen kerros ja pöytien alustat.
-Construction Material | Building | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Small Marketplace ja Hunter’s Paradise -rakennustyömaa (150,168): materiaalilaatikot.
-Copper | Building | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Hylätyt leiripaikat (177,163); YBL-1:n viestintähuone.
+Circuit Board | Loot | Tavarakohtainen vihje | Tiger Bay Lantel (199,127): tietokonepinojen ympäristö. PC World (198,129): hyllyt ja tiskit. Pelaajat raportoivat löytäneensä molemmista; tarkkaa yksittäistä spawnia ei vahvistettu.
+Citric Acid | Loot | Tavarakohtainen vihje | Lakevale Sanctuary / Asylum (184,140): kemian laboratorion metallinen työpöytä valkoisen lasitarjottimen ja sinisten tarjottimien vieressä. Vanha preview.
+Civilian Software | Building | Ryhmäkohtainen vihje | Toimistot, palvelinhuoneet ja viestintärakennukset; tarkista erityisesti Tiger Bayn ja Fort Narithin elektroniikkaloot.
+CNC Drill Bits | Building | Tavarakohtainen vihje | YBL-1 (142,121): bunkkerin generaattorin vieressä oleva työkalulaatikko. Tarkka kerros ei tiedossa.
+Complex Glass Electrode | Building | Tavarakohtainen vihje | Tiger Bay – UNLRA HQ:n laboratorio. Fort Narith – infirmaryn toinen kerros ja pöytien alustat.
+Construction Material | Building | Tavarakohtainen vihje | Small Marketplace ja Hunter’s Paradise – rakennustyömaa (150,168).
+Copper | Building | Tavarakohtainen vihje | Campsite (177,163) ja YBL-1 – viestintähuone.
 Counter IED/Jammer Unit | Disassembly | Ei tavarakohtaista lähdettä | 
-CPU | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay – PC World ja tietokoneliikkeiden hyllyt. YBL-1 – serverihuone.
+CPU | Loot | Tavarakohtainen vihje | Tiger Bay – PC World ja tietokoneliikkeiden hyllyt. YBL-1 – serverihuone.
 CPU Card | Loot | Ei tavarakohtaista lähdettä | 
-Crystal Prism | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay – UNLRA HQ:n laboratorio. Fort Narith – infirmaryn yläkerran toimistot.
+Crystal Prism | Loot | Tavarakohtainen vihje | Tiger Bay – UNLRA HQ:n laboratorio. Fort Narith – infirmaryn yläkerran toimistot.
 Digital Synthesis Engine | Loot | Ei tavarakohtaista lähdettä | 
 Drone Interceptor | Disassembly | Ei tavarakohtaista lähdettä | 
-Dynamo | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Northern Reach Supply Yard (170,153): autotallin työpöytä. Fort Narithin lentokentän polttoainevaraston vaja: työpöytä. YBL-1: pelaajaraporttien mukaan generaattorihuone tai bunkkerin ulkopuoliset kuormalavat. Myös Midnight Sapphiren Groundskeeper Depot.
-Edetate Disodium | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Lakevale Sanctuary / Asylum (184,140): huumelaboratorio. Tarkka huone tai kontti ei tiedossa.
-Electrical Parts | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay Mall (198,129): PC World Studion metallihyllyt, videolla näkyvä löytö. YBL-1: pelaajaraporttien mukaan alakerran palvelinhuone. Myös hylätyt leiripaikat (177,163).
+Dynamo | Loot | Tavarakohtainen vihje | Northern Reach Supply Yard (170,153): autotallin työpöytä. Fort Narithin lentokentän polttoainevaraston vaja: työpöytä. YBL-1: pelaajaraporttien mukaan generaattorihuone tai bunkkerin ulkopuoliset kuormalavat. Myös Midnight Sapphiren Groundskeeper Depot.
+Edetate Disodium | Loot | Tavarakohtainen vihje | Lakevale Sanctuary / Asylum (184,140): huumelaboratorio. Tarkka huone tai kontti ei tiedossa.
+Electrical Parts | Loot | Tavarakohtainen vihje | Tiger Bay Mall (198,129): PC World Studion metallihyllyt, videolla näkyvä löytö. YBL-1: pelaajaraporttien mukaan alakerran palvelinhuone. Myös hylätyt leiripaikat (177,163).
 Empty Autoinjector | Loot | Ei tavarakohtaista lähdettä | 
-Ether | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Lakevale Sanctuary / Asylum (184,140): pieni ruskea pullo mikroskoopin vieressä, työpöydällä jossa punakantisia purkkeja. Vanha preview.
-Ethyl Alcohol | Loot | Ei tavarakohtaista lähdettä | 
-Fabrics | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Rakennustyömaa LZ Papa 1:n pohjoispuolella: materiaalilaatikot.
-Fine Metal Mesh | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Northern Reach Supply Yard ja toimistot: siniraitaiset materiaalilaatikot.
-FPGA Module | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Pura Manpack Tactical Radio saadaksesi moduulin. Moduulin omaa löytöpaikkaa ei ole vahvistettu.
+Ether | Loot | Tavarakohtainen vihje | Lakevale Sanctuary / Asylum (184,140): pieni ruskea pullo mikroskoopin vieressä, työpöydällä jossa punakantisia purkkeja. Vanha preview.
+Ethyl Alcohol | Loot | Ryhmäkohtainen vihje | Klinikat, apteekit, laboratoriot ja lääkintäloot; tarkista myös YBL-1:n ja Tiger Bayn laboratoriot. Satunnainen sisältö.
+Fabrics | Loot | Tavarakohtainen vihje | Rakennustyömaa LZ Papa 1:n pohjoispuolella.
+Fine Metal Mesh | Loot | Tavarakohtainen vihje | Northern Reach – Supply Yard ja toimistot.
+FPGA Module | Loot | Tavarakohtainen vihje | Pura Manpack Tactical Radio saadaksesi moduulin. Moduulin omaa löytöpaikkaa ei ole vahvistettu.
 Garden Lime | Loot | Ei tavarakohtaista lähdettä | 
-Glass | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Fort Narith, Airfield Old Entrance (145,126): sisäänkäynnin jälkeen olevan vajan materiaalilaatikko.
-Glucose | Loot | Ei tavarakohtaista lähdettä | 
-Graphics Card | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay: PC World Studio (198,129), 2. kerroksen tietokoneliikkeen hyllyt ja tiskit. Vaihtoehto: Lantel-toimisto (199,127), tietokonepinot koodilukitussa huoneessa. Etsintäalue, ei vahvistettu spawn.
-HEPA Filter | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Northern Reach – Supply Yard ja toimistot. Tiger Bay – Tom's Hardware.
+Glass | Loot | Tavarakohtainen vihje | Fort Narith – airfieldin vanha sisäänkäynti (145,126). Tarkista rakennusmateriaalilaatikot.
+Glucose | Loot | Ryhmäkohtainen vihje | Klinikat, apteekit, laboratoriot ja lääkintäloot; tarkista myös YBL-1:n ja Tiger Bayn laboratoriot. Satunnainen sisältö.
+Graphics Card | Loot | Tavarakohtainen vihje | Tiger Bay: PC World Studio (198,129), 2. kerroksen tietokoneliikkeen hyllyt ja tiskit. Vaihtoehto: Lantel-toimisto (199,127), tietokonepinot koodilukitussa huoneessa. Etsintäalue, ei vahvistettu spawn.
+HEPA Filter | Loot | Tavarakohtainen vihje | Northern Reach – Supply Yard ja toimistot. Tiger Bay – Tom's Hardware.
 High-Quality Morphine Base | Loot | Ei tavarakohtaista lähdettä | 
-High-Speed Digital Processor Board | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tarkkaa löytöpaikkaa ei ole vahvistettu.
+High-Speed Digital Processor Board | Loot | Tavarakohtainen vihje | Tarkkaa löytöpaikkaa ei ole vahvistettu.
 Human Growth Hormone | Loot | Ei tavarakohtaista lähdettä | 
-Hydrochloric Acid | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Lakevale Sanctuary / Asylum (184,140): kemian laboratorion aiemmin hakkeroitu huone. Vanha preview, tarkka paikka epäselvä.
-IMSI Catcher | Disassembly | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Pha Lang Airfield: päärakennuksen yläkerran hylly (182,158) tai varastovaja (182,156). Hunter’s Paradise: ravintola tai lukittu vaja (160,168).
-Iron Sucrose | Loot | Ei tavarakohtaista lähdettä | 
-Laboratory Flask | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Roadside House (166,167) tai (172,161), pelaajaraportit. Tiger Bayn UNLRA HQ (200,132), tarkka huone ei tiedossa.
-Laser Tube | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay – UNLRA HQ:n laboratorion oikeanpuoleinen koodiovi, lattia ja pöytien alustat. Fort Narith – infirmary, yläkerran oikeanpuoleinen toimisto ja pöydän alusta.
+Hydrochloric Acid | Loot | Tavarakohtainen vihje | Lakevale Sanctuary / Asylum (184,140): kemian laboratorion aiemmin hakkeroitu huone. Vanha preview, tarkka paikka epäselvä.
+IMSI Catcher | Disassembly | Tavarakohtainen vihje | Pha Lang Airfield: päärakennuksen yläkerran hylly (182,158) tai varastovaja (182,156). Hunter’s Paradise: ravintola tai lukittu vaja (160,168).
+Iron Sucrose | Loot | Ryhmäkohtainen vihje | Klinikat, apteekit, laboratoriot ja lääkintäloot; tarkista myös YBL-1:n ja Tiger Bayn laboratoriot. Satunnainen sisältö.
+Laboratory Flask | Loot | Tavarakohtainen vihje | Roadside House (166,167) tai (172,161), pelaajaraportit. Tiger Bayn UNLRA HQ (200,132), tarkka huone ei tiedossa.
+Laser Tube | Loot | Tavarakohtainen vihje | Tiger Bay – UNLRA HQ:n laboratorion oikeanpuoleinen koodiovi, lattia ja pöytien alustat. Fort Narith – infirmary, yläkerran oikeanpuoleinen toimisto ja pöydän alusta.
 Last Line Defense Container | Disassembly | Ei tavarakohtaista lähdettä | 
 Low-Quality Morphine Base | Loot | Ei tavarakohtaista lähdettä | 
-Manpack Tactical Radio | Disassembly | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay: Municipal Office -rakennuksen takateltta (199,129), ostoskeskuksen 2. kerros (197,130) tai Old Blocks -alueen auton konepelti (197,131).
-Mechanical Parts | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Northern Reach Supply Yard ja toimistot; Small Marketplace: siniraitaiset materiaalilaatikot.
-Mechanical Pipette | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay – UNLRA HQ:n laboratorio, tarkista pöydät ja hyllyt.
+Manpack Tactical Radio | Disassembly | Tavarakohtainen vihje | Tiger Bay: Municipal Office -rakennuksen takateltta (199,129), ostoskeskuksen 2. kerros (197,130) tai Old Blocks -alueen auton konepelti (197,131).
+Mechanical Parts | Loot | Tavarakohtainen vihje | Northern Reach – Supply Yard ja toimistot; Small Marketplace.
+Mechanical Pipette | Loot | Tavarakohtainen vihje | Tiger Bay – UNLRA HQ:n laboratorio, tarkista pöydät ja hyllyt.
 Medium-Quality Morphine Base | Loot | Ei tavarakohtaista lähdettä | 
-Methanol | Loot | Ei tavarakohtaista lähdettä | 
-Methylene Blue | Loot | Ei tavarakohtaista lähdettä | 
-Methylparaben | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Lakevale Sanctuary / Asylum (184,140): kemian laboratorio, vanha preview-videon pelaajaraportti. Tarkka paikka ei tiedossa.
-Microscope | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay – UNLRA HQ:n laboratorio. Fort Narith – infirmaryn toinen kerros, viimeinen ovi oikealla ja viereiset toimistot.
-Military Software | Loot | Ei tavarakohtaista lähdettä | 
+Methanol | Loot | Ryhmäkohtainen vihje | Klinikat, apteekit, laboratoriot ja lääkintäloot; tarkista myös YBL-1:n ja Tiger Bayn laboratoriot. Satunnainen sisältö.
+Methylene Blue | Loot | Ryhmäkohtainen vihje | Klinikat, apteekit, laboratoriot ja lääkintäloot; tarkista myös YBL-1:n ja Tiger Bayn laboratoriot. Satunnainen sisältö.
+Methylparaben | Loot | Tavarakohtainen vihje | Lakevale Sanctuary / Asylum (184,140): kemian laboratorio, vanha preview-videon pelaajaraportti. Tarkka paikka ei tiedossa.
+Microscope | Loot | Tavarakohtainen vihje | Tiger Bay – UNLRA HQ:n laboratorio. Fort Narith – infirmaryn toinen kerros, viimeinen ovi oikealla ja viereiset toimistot.
+Military Software | Loot | Ryhmäkohtainen vihje | Fort Narithin, YBL-1:n, Hunter’s Paradisen ja lentokentän sotilaselektroniikka, palvelin- ja viestintähuoneet.
 Missile Seeker Head | Disassembly | Ei tavarakohtaista lähdettä | 
-Motherboard | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay Lantel (199,127): koodilukittu huone, tietokonepinot. PC World (198,129): hyllyt ja tiskit. Mahdollisia etsintäalueita.
-Motor Oil | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Nony Village (154,163), korjaamot, huoltoasemat ja autojen tavaratilat.
-Multi-Bus Converter | Loot | Ei tavarakohtaista lähdettä | 
-Multimeter | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Sawmill (125,153) ja (129,153): Tool Box. Vanhemman lähdedatan mahdollinen kontin sisältö.
+Motherboard | Loot | Tavarakohtainen vihje | Tiger Bay Lantel (199,127): koodilukittu huone, tietokonepinot. PC World (198,129): hyllyt ja tiskit. Mahdollisia etsintäalueita.
+Motor Oil | Loot | Tavarakohtainen vihje | Nony Village (154,163), korjaamot, huoltoasemat ja autojen tavaratilat.
+Multi-Bus Converter | Loot | Ryhmäkohtainen vihje | Fort Narithin, YBL-1:n, Hunter’s Paradisen ja lentokentän sotilaselektroniikka, palvelin- ja viestintähuoneet.
+Multimeter | Loot | Tavarakohtainen vihje | Sawmill (125,153) ja (129,153): Tool Box. Vanhemman lähdedatan mahdollinen kontin sisältö.
 Opium Gum | Loot | Ei tavarakohtaista lähdettä | 
-Oscilloscope | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Northern Reach – Supply Yardin toimistorakennus ja eteläpuolen toimistot. Tiger Bay – Tom's Hardware.
+Oscilloscope | Loot | Tavarakohtainen vihje | Northern Reach – Supply Yardin toimistorakennus ja eteläpuolen toimistot. Tiger Bay – Tom's Hardware.
 Oven-Controlled Crystal Oscillator | Loot | Ei tavarakohtaista lähdettä | 
-PC Fan | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay – PC World ja tietokoneliikkeiden hyllyt. YBL-1 – serverihuone.
-Plastics | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Siniraitaiset Building Materials Crate -laatikot; tarkista erityisesti Northern Reach ja rakennustyömaat.
-Plumbing Parts | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Small Marketplace ja Thavieng Farm (152,130): materiaalilaatikot.
-Portable SATCOM Terminal | Disassembly | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Asylum: lukitun huoneen pöytä (184,142), pohjoissisäänkäynnin alakerta (184,143), Occupied Villa (182,142).
-Power Supply | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Hylätty leiripaikka (177,163): ajoneuvon lava ja elektroniikkaloot. YBL-1:n alakerran serverihuone: pelaajaraportti, tarkka karttaruutu tarkistettava.
+PC Fan | Loot | Tavarakohtainen vihje | Tiger Bay – PC World ja tietokoneliikkeiden hyllyt. YBL-1 – serverihuone.
+Plastics | Loot | Tavarakohtainen vihje | Siniraitaiset Building Materials Crate -laatikot; tarkista erityisesti Northern Reach ja rakennustyömaat.
+Plumbing Parts | Loot | Tavarakohtainen vihje | Small Marketplace ja Thavieng Farm (152,130). Tarkista rakennusmateriaalilaatikot.
+Portable SATCOM Terminal | Disassembly | Tavarakohtainen vihje | Asylum: lukitun huoneen pöytä (184,142), pohjoissisäänkäynnin alakerta (184,143), Occupied Villa (182,142).
+Power Supply | Loot | Tavarakohtainen vihje | Hylätty leiripaikka (177,163): ajoneuvon lava ja elektroniikkaloot. YBL-1:n alakerran serverihuone: pelaajaraportti, tarkka karttaruutu tarkistettava.
 Purified Water | Loot | Ei tavarakohtaista lähdettä | 
 Radar Signal Processor | Disassembly | Ei tavarakohtaista lähdettä | 
 Radioisotope Fuel Cell | Disassembly | Ei tavarakohtaista lähdettä | 
-RAM | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Hylätyt leiripaikat (148,136), (177,163), (187,153): tietokoneosien loot.
-Refrigerant | Loot | Ei tavarakohtaista lähdettä | 
-Saline | Loot | Ei tavarakohtaista lähdettä | 
-Server CPU | Loot | Ei tavarakohtaista lähdettä | 
-Server RAM Module | Loot | Ei tavarakohtaista lähdettä | 
+RAM | Loot | Tavarakohtainen vihje | Hylätyt leiripaikat (148,136), (177,163), (187,153): tietokoneosien loot.
+Refrigerant | Loot | Ryhmäkohtainen vihje | Keittiöt ja ravintolat (pelaajavihje); jäähdytysaineelle myös klinikat ja laboratoriot. Tarkkaa spawna ei ole vahvistettu.
+Saline | Loot | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Server CPU | Loot | Ryhmäkohtainen vihje | Fort Narithin, YBL-1:n, Hunter’s Paradisen ja lentokentän sotilaselektroniikka, palvelin- ja viestintähuoneet.
+Server RAM Module | Loot | Ryhmäkohtainen vihje | Fort Narithin, YBL-1:n, Hunter’s Paradisen ja lentokentän sotilaselektroniikka, palvelin- ja viestintähuoneet.
 Signal Generator | Loot | Ei tavarakohtaista lähdettä | 
-Silicone Sealant | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Northern Reach ja rakennustyömaat: siniraitaiset materiaalilaatikot.
-Sodium Carbonate | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Lakevale Sanctuary / Asylum (184,140): työpöytä muovikorin, kanisterin ja metallikattilan vieressä. Vanha preview.
-Sodium Citrate | Loot | Ei tavarakohtaista lähdettä | 
-Soldering Iron | Loot | Ei tavarakohtaista lähdettä | 
-Spoofing ASIC Module | Loot | Ei tavarakohtaista lähdettä | 
-ST1122 Storage Computer | Disassembly | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Midnight Sapphire: Supply Closet (171,166) ja Groundskeeper’s Depotin serverihuone (168,169).
-Stainless Steel Sheet | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Northern Reach Supply Yard ja toimistot: siniraitaiset materiaalilaatikot.
-Steel | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Hunter’s Paradise ja rakennustyömaa (150,168): siniraitaiset materiaalilaatikot. Pha Lang Airfieldin rakennustyömaa (179,160).
-Sulfuric Acid | Loot | Ei tavarakohtaista lähdettä | 
+Silicone Sealant | Loot | Tavarakohtainen vihje | Northern Reach ja rakennustyömaiden siniraitaiset laatikot.
+Sodium Carbonate | Loot | Tavarakohtainen vihje | Lakevale Sanctuary / Asylum (184,140): työpöytä muovikorin, kanisterin ja metallikattilan vieressä. Vanha preview.
+Sodium Citrate | Loot | Ryhmäkohtainen vihje | Klinikat, apteekit, laboratoriot ja lääkintäloot; tarkista myös YBL-1:n ja Tiger Bayn laboratoriot. Satunnainen sisältö.
+Soldering Iron | Loot | Ryhmäkohtainen vihje | Korjaamot, työkaluvajat ja työkalulaatikot; tarkista rakennustyömaat, Small Marketplace ja Northern Reach.
+Spoofing ASIC Module | Loot | Ryhmäkohtainen vihje | Fort Narithin, YBL-1:n, Hunter’s Paradisen ja lentokentän sotilaselektroniikka, palvelin- ja viestintähuoneet.
+ST1122 Storage Computer | Disassembly | Tavarakohtainen vihje | Midnight Sapphire: Supply Closet (171,166) ja Groundskeeper’s Depotin serverihuone (168,169).
+Stainless Steel Sheet | Loot | Tavarakohtainen vihje | Northern Reach – Supply Yard ja toimistot.
+Steel | Loot | Tavarakohtainen vihje | Hunter’s Paradise – rakennustyömaa (150,168). Tarkista siniraitaiset rakennusmateriaalilaatikot.
+Sulfuric Acid | Loot | Ryhmäkohtainen vihje | Klinikat, apteekit, laboratoriot ja lääkintäloot; tarkista myös YBL-1:n ja Tiger Bayn laboratoriot. Satunnainen sisältö.
 Theophylline | Loot | Ei tavarakohtaista lähdettä | 
-Tooling Coolant | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tiger Bay Trade Depot (196,131): päävaraston takanurkka. Northern Reach Supply Yard (170,153): lounaispuolen toimiston lattia.
-Toolset | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Sawmill (125,153): Tool Box. Vanhemman lähdedatan mahdollinen kontin sisältö.
-UNLRA Field Terminal | Disassembly | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Asylum: pohjoissisäänkäynnin alakerran pöytä (184,143). Blue Lagoon Shack (204,116) tai Boss Hut (203,117).
-Vapor Lamp | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Fort Narithin sairaala: yläkerta, viimeinen huone oikealla ja viereiset toimistot; tarkista pöydät mikroskooppien ja sinisten tarjottimien luona. Myös Tiger Bayn UNLRA HQ:n laboratorio. Videolähde.
-Vitamin B12 | Loot | Ei tavarakohtaista lähdettä | 
-Water Pump | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Small Marketplace: materiaalilaatikko.
-Wood | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Sawmill: pelaajaraporttien mukaan irtotavarana maassa ja materiaalilaatikoissa. Rakennustyömaa LZ Papa 1:n pohjoispuolella: materiaalilaatikot. Myös Thavieng Farm (152,130).
-Zinc Electrode | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Sawmill (125,153): Tool Box. Vanhemman lähdedatan mahdollinen kontin sisältö.
-Acetylene Cylinder | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tarkista työkalulaatikot ja teollisuusalueiden varastot. Aiemmat Tiger Bay -koordinaatit olivat virheelliset ja ne poistettiin.
+Tooling Coolant | Loot | Tavarakohtainen vihje | Tiger Bay Trade Depot (196,131): päävaraston takanurkka. Northern Reach Supply Yard (170,153): lounaispuolen toimiston lattia.
+Toolset | Loot | Tavarakohtainen vihje | Sawmill (125,153): Tool Box. Vanhemman lähdedatan mahdollinen kontin sisältö.
+UNLRA Field Terminal | Disassembly | Tavarakohtainen vihje | Asylum: pohjoissisäänkäynnin alakerran pöytä (184,143). Blue Lagoon Shack (204,116) tai Boss Hut (203,117).
+Vapor Lamp | Loot | Tavarakohtainen vihje | Fort Narithin sairaala: yläkerta, viimeinen huone oikealla ja viereiset toimistot; tarkista pöydät mikroskooppien ja sinisten tarjottimien luona. Myös Tiger Bayn UNLRA HQ:n laboratorio. Videolähde.
+Vitamin B12 | Loot | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Water Pump | Loot | Tavarakohtainen vihje | Small Marketplace.
+Wood | Loot | Tavarakohtainen vihje | Sawmill: pelaajaraporttien mukaan irtotavarana maassa ja materiaalilaatikoissa. Rakennustyömaa LZ Papa 1:n pohjoispuolella: materiaalilaatikot. Myös Thavieng Farm (152,130).
+Zinc Electrode | Loot | Tavarakohtainen vihje | Sawmill (125,153): Tool Box. Vanhemman lähdedatan mahdollinen kontin sisältö.
+Acetylene Cylinder | Loot | Tavarakohtainen vihje | Tarkista työkalulaatikot ja teollisuusalueiden varastot. Aiemmat Tiger Bay -koordinaatit olivat virheelliset ja ne poistettiin.
 Carton of Tahirs Cigarettes | Loot | Ei tavarakohtaista lähdettä | 
 Businessman ID Card | Loot | Ei tavarakohtaista lähdettä | 
 Tourist ID Card | Loot | Ei tavarakohtaista lähdettä | 
@@ -123,7 +124,7 @@ White Lithium Grease | Loot | Ei tavarakohtaista lähdettä |
 Water Purification Tablets | Loot | Ei tavarakohtaista lähdettä | 
 Disinfectant | Loot | Ei tavarakohtaista lähdettä | 
 Biometric Access Card | Loot | Ei tavarakohtaista lähdettä | 
-Biometric Thumb Drive | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Midnight Sapphire: turvahuone yläkerrassa metallinpaljastimien luona. Myös Fort Narith ja Tiger Bay pelaajaraporttien mukaan.
+Biometric Thumb Drive | Loot | Tavarakohtainen vihje | Midnight Sapphire: turvahuone yläkerrassa metallinpaljastimien luona. Myös Fort Narith ja Tiger Bay pelaajaraporttien mukaan.
 Encrypted Hard Drive | Quest candidate | Ei tavarakohtaista lähdettä | 
 One Time Pad Key Sheets | Quest candidate | Ei tavarakohtaista lähdettä | 
 PGB Control Station | Quest candidate | Ei tavarakohtaista lähdettä | 
@@ -134,7 +135,7 @@ Dog Tags | Quest candidate | Ei tavarakohtaista lähdettä |
 Smartphone | Loot | Ei tavarakohtaista lähdettä | 
 10% Morphine Solution | Loot | Ei tavarakohtaista lähdettä | 
 Acumulator Drill | Loot | Ei tavarakohtaista lähdettä | 
-AI Targeting Module | Loot | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Tarkkaa löytöpaikkaa ei ole vahvistettu; lähteen mukaan komponentti liittyy Drone Interceptorin purkamiseen.
+AI Targeting Module | Loot | Tavarakohtainen vihje | Tarkkaa löytöpaikkaa ei ole vahvistettu; lähteen mukaan komponentti liittyy Drone Interceptorin purkamiseen.
 Allanach Single Malt Scotch - 40y | Loot | Ei tavarakohtaista lähdettä | 
 AN/PYQ-10 | Loot | Ei tavarakohtaista lähdettä | 
 Aramid Cloth | Loot | Ei tavarakohtaista lähdettä | 
@@ -246,40 +247,40 @@ Weapon Oil | Loot | Ei tavarakohtaista lähdettä |
 White Petrolatum | Loot | Ei tavarakohtaista lähdettä | 
 Activated Charcoal | Medical | Ei tavarakohtaista lähdettä | 
 Advanced Flexible Splint | Medical | Ei tavarakohtaista lähdettä | 
-ARF Trauma Bandage 4 | Medical | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Karttaruudut 126,154; 128,150; 129,150.
-Basic Surgical & Suture Kit | Medical | Ei tavarakohtaista lähdettä | 
-Civilian Flexible Splint | Medical | Ei tavarakohtaista lähdettä | 
-Civilian Gauze | Medical | Ei tavarakohtaista lähdettä | 
-Combat Tourniquet | Medical | Ei tavarakohtaista lähdettä | 
+ARF Trauma Bandage 4 | Medical | Tavarakohtainen vihje | Karttaruudut 126,154; 128,150; 129,150.
+Basic Surgical & Suture Kit | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Civilian Flexible Splint | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Civilian Gauze | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Combat Tourniquet | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
 DT-0X | Medical | Ei tavarakohtaista lähdettä | 
-Emergency Suture Kit | Medical | Ei tavarakohtaista lähdettä | 
+Emergency Suture Kit | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
 EPO | Medical | Ei tavarakohtaista lähdettä | 
 Fenethylline | Medical | Ei tavarakohtaista lähdettä | 
-Flexible Splint | Medical | Ei tavarakohtaista lähdettä | 
+Flexible Splint | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
 HpR 3-S | Medical | Ei tavarakohtaista lähdettä | 
-Ibalin | Medical | Ei tavarakohtaista lähdettä | 
-Ibalin Bottle | Medical | Ei tavarakohtaista lähdettä | 
-Large Blood Bag | Medical | Ei tavarakohtaista lähdettä | 
-Large Hemostatic Syringe | Medical | Ei tavarakohtaista lähdettä | 
-M.F.A.T. Tourniquet | Medical | Ei tavarakohtaista lähdettä | 
-Medium Blood Bag | Medical | Ei tavarakohtaista lähdettä | 
-Meloxicam | Medical | Ei tavarakohtaista lähdettä | 
-Meloxicam Bottle | Medical | Ei tavarakohtaista lähdettä | 
+Ibalin | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Ibalin Bottle | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Large Blood Bag | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Large Hemostatic Syringe | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+M.F.A.T. Tourniquet | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Medium Blood Bag | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Meloxicam | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Meloxicam Bottle | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
 Methylphenidate | Medical | Ei tavarakohtaista lähdettä | 
-Morphine | Medical | Ei tavarakohtaista lähdettä | 
-Moxifloxacin | Medical | Ei tavarakohtaista lähdettä | 
+Morphine | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Moxifloxacin | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
 ORI-12 | Medical | Ei tavarakohtaista lähdettä | 
-Paracetamol | Medical | Ei tavarakohtaista lähdettä | 
-Paracetamol Bottle | Medical | Ei tavarakohtaista lähdettä | 
-Potassium Iodide | Medical | Ei tavarakohtaista lähdettä | 
-Retractable Tourniquet | Medical | Ei tavarakohtaista lähdettä | 
-SEAL Modular Bandage | Medical | Ei tavarakohtaista lähdettä | 
-Small Blood Bag | Medical | Ei tavarakohtaista lähdettä | 
-Small Hemostatic Syringe | Medical | Ei tavarakohtaista lähdettä | 
-Small Suture Kit | Medical | Ei tavarakohtaista lähdettä | 
+Paracetamol | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Paracetamol Bottle | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Potassium Iodide | Medical | Ryhmäkohtainen vihje | Klinikat, apteekit, laboratoriot ja lääkintäloot; tarkista myös YBL-1:n ja Tiger Bayn laboratoriot. Satunnainen sisältö.
+Retractable Tourniquet | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+SEAL Modular Bandage | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Small Blood Bag | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Small Hemostatic Syringe | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
+Small Suture Kit | Medical | Ryhmäkohtainen vihje | Lääkintälaatikot, apteekit ja klinikat; Midnight Sapphire Hotel, Doctor's Office ja Marketplace ovat lääkintälootin keskittymiä.
 Strychnine | Medical | Ei tavarakohtaista lähdettä | 
 1 Shot Energy Chews | Provisions | Ei tavarakohtaista lähdettä | 
-Aques Water 1.5 l | Provisions | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Karttaruudut 125,154; 126,154; 128,136.
+Aques Water 1.5 l | Provisions | Tavarakohtainen vihje | Karttaruudut 125,154; 126,154; 128,136.
 Bamboo Shoots | Provisions | Ei tavarakohtaista lähdettä | 
 Berg Bar Cookie Chocolate | Provisions | Ei tavarakohtaista lähdettä | 
 Canned Tuna Chunks | Provisions | Ei tavarakohtaista lähdettä | 
@@ -381,125 +382,125 @@ Windmill Almond Chocolate Bar | Provisions | Ei tavarakohtaista lähdettä |
 9x19mm Libra Snail | Ammunition | Ei tavarakohtaista lähdettä | 
 9x19mm Tracer | Ammunition | Ei tavarakohtaista lähdettä | 
 9x19mm Xtreme Penetrator +P | Ammunition | Ei tavarakohtaista lähdettä | 
-A102 Key | Keys | Avaimen spawn tarkistamatta | 
-A103 Key | Keys | Avaimen spawn tarkistamatta | 
-A208 Key | Keys | Avaimen spawn tarkistamatta | 
-A210 Key | Keys | Sivuston tavarakohtainen vihje – ei pelissä vahvistettu | Fort Narithin vihollisilta, mahdollisesti pomolta. Karttaruutu 142,129 on leirialue, ei varma avainspawn.
-Airport Storage Shed Key | Keys | Avaimen spawn tarkistamatta | 
-Ban Khamphet House Key | Keys | Avaimen spawn tarkistamatta | 
-Ban Pa Elder's House Key | Keys | Avaimen spawn tarkistamatta | 
-Ban Pa Elder's Room Key | Keys | Avaimen spawn tarkistamatta | 
-Ban Pa Fishing Hut Key | Keys | Avaimen spawn tarkistamatta | 
-Ban Pa Warehouse Key | Keys | Avaimen spawn tarkistamatta | 
-Ban Phouphienge Room Key | Keys | Avaimen spawn tarkistamatta | 
-Blue Lagoon Office Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Blue Lagoon Restaurant Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Blue Lagoon Shack Key | Keys | Avaimen spawn tarkistamatta | 
-C101 Key | Keys | Avaimen spawn tarkistamatta | 
-C108 Key | Keys | Avaimen spawn tarkistamatta | 
-Cement Factory Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Construction Site Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Dongphou Hiking Camp Cottage Key | Keys | Avaimen spawn tarkistamatta | 
-Fanny Paradise Office Key | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith Air Traffic Control Tower Key | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith Dumping Ground Storage Shed Key | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith Garage Office Key | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith HQ Archive Key | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith HQ Reception Storage Key Card | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith HQ Storage Room Key | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith Infirmary ICU Key | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith Motel Makeshift Armory Key | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith Operations Room Key Card | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith Outskirts Makeshift Armory Key | Keys | Avaimen spawn tarkistamatta | 
-Fort Narith Shooting Range Office Key | Keys | Avaimen spawn tarkistamatta | 
-Golf Club Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Hangar 03 Key | Keys | Avaimen spawn tarkistamatta | 
-Hidden Fields 02 Hut Key | Keys | Avaimen spawn tarkistamatta | 
-Hidden Fields 03 Hut Key | Keys | Avaimen spawn tarkistamatta | 
-Hotel Supply Closet Key Card | Keys | Avaimen spawn tarkistamatta | 
-House by the Pond Key | Keys | Avaimen spawn tarkistamatta | 
-Hunter's Paradise Makeshift Motel Armory Key | Keys | Avaimen spawn tarkistamatta | 
-Hunter's Paradise Motel Room 102 Key | Keys | Avaimen spawn tarkistamatta | 
-Hunter's Paradise Shooting Lines Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Hunter's Paradise Weapon Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Hunter’s Paradise Bunker Key | Keys | Avaimen spawn tarkistamatta | 
-Hunter’s Paradise Motel Room 101 Key | Keys | Avaimen spawn tarkistamatta | 
-Hunter’s Paradise Weapon Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Inthavong Farm Shed Key | Keys | Avaimen spawn tarkistamatta | 
-Khamhao Rice Depot Room Key | Keys | Avaimen spawn tarkistamatta | 
-Khonwan Village House Key | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa Doctor's Office Key | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa Lumberyard Maintenance Room Key | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa Marketplace Broom Closet Key | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa Marketplace Office Key | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa Marketplace Storeroom Key | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa Mayor's Mansion Room Key | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa Motel Room Key | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa Occupied Villa Bedroom Key | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa Restaurant Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa Town Hall Finance Department Key Card | Keys | Avaimen spawn tarkistamatta | 
-Kiu Vongsa UNLRA Office Key | Keys | Avaimen spawn tarkistamatta | 
-LAF Radio Tower Room Key | Keys | Avaimen spawn tarkistamatta | 
-Makeshift Bandit Lookout Key | Keys | Avaimen spawn tarkistamatta | 
-Midnight Sapphire Employee Housing Office Key | Keys | Avaimen spawn tarkistamatta | 
-Midnight Sapphire Hotel "Party Room" Key | Keys | Avaimen spawn tarkistamatta | 
-Midnight Sapphire Hotel Office Key | Keys | Avaimen spawn tarkistamatta | 
-Nam Thaven Doctor's Office Key | Keys | Avaimen spawn tarkistamatta | 
-Nam Thaven Lumberyard Maintenance Room Key | Keys | Avaimen spawn tarkistamatta | 
-Nam Thaven Marketplace Broom Closet Key | Keys | Avaimen spawn tarkistamatta | 
-Nam Thaven Marketplace Office Key | Keys | Avaimen spawn tarkistamatta | 
-Nam Thaven Marketplace Storeroom Key | Keys | Avaimen spawn tarkistamatta | 
-Nam Thaven Motel Room Key | Keys | Avaimen spawn tarkistamatta | 
-Nam Thaven Occupied Villa Bedroom Key | Keys | Avaimen spawn tarkistamatta | 
-Nam Thaven Restaurant Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Nam Thaven Town Hall Finance Department Key Card | Keys | Avaimen spawn tarkistamatta | 
-Nam Thaven UNLRA Office Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Airfield Meeting Room Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Airfield Storage Office Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Doctor's Office Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Lumberyard Maintenance Room Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Marketplace Broom Closet Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Marketplace Office Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Marketplace Storeroom Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Motel Room Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Occupied Villa Bedroom Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Restaurant Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang Town Hall Finance Department Key Card | Keys | Avaimen spawn tarkistamatta | 
-Pha Lang UNLRA Office Key | Keys | Avaimen spawn tarkistamatta | 
-Phouarun Restaurant Attic Room Key | Keys | Avaimen spawn tarkistamatta | 
-Phousai Village House Key | Keys | Avaimen spawn tarkistamatta | 
-Pier Storage Key | Keys | Avaimen spawn tarkistamatta | 
-PLA Shed | Keys | Avaimen spawn tarkistamatta | 
-Sawmill Office Key | Keys | Avaimen spawn tarkistamatta | 
-Sawmill Office Storage Room Key | Keys | Avaimen spawn tarkistamatta | 
-Sawmill Storage Shed Key | Keys | Avaimen spawn tarkistamatta | 
-Sawmill Toilet Key | Keys | Avaimen spawn tarkistamatta | 
-SC Case | Keys | Avaimen spawn tarkistamatta | 
-School Room Key | Keys | Avaimen spawn tarkistamatta | 
-Siang Radio Station Room Key | Keys | Avaimen spawn tarkistamatta | 
-Small Marketplace House Key | Keys | Avaimen spawn tarkistamatta | 
-Sunset Chalet Cottage Key | Keys | Avaimen spawn tarkistamatta | 
-Sunset Chalet Firearms Case Key | Keys | Avaimen spawn tarkistamatta | 
-Tiger Bay Central Armory Card | Keys | Avaimen spawn tarkistamatta | 
-Tiger Bay Outskirts Garage Key | Keys | Avaimen spawn tarkistamatta | 
-Tiger Bay Trade Depot Office Key | Keys | Avaimen spawn tarkistamatta | 
-Toto Hardware Storage Key | Keys | Avaimen spawn tarkistamatta | 
-Turncoat's House Key | Keys | Avaimen spawn tarkistamatta | 
-UNLRA Equipment Container Key | Keys | Avaimen spawn tarkistamatta | 
-UNLRA HQ Office Key Card | Keys | Avaimen spawn tarkistamatta | 
-UNLRA Medical Container Key | Keys | Avaimen spawn tarkistamatta | 
-UNLRA Quarantine Key | Keys | Avaimen spawn tarkistamatta | 
-Villa Anna Jana Key | Keys | Avaimen spawn tarkistamatta | 
-Villa Elena Garage Key | Keys | Avaimen spawn tarkistamatta | 
-Villa Katherine Key | Keys | Avaimen spawn tarkistamatta | 
-Villa Luisa Key | Keys | Avaimen spawn tarkistamatta | 
-Villa Lusia Key | Keys | Avaimen spawn tarkistamatta | 
-Villa Marta Monica Garage Key | Keys | Avaimen spawn tarkistamatta | 
-Villa Vongphet Room Key | Keys | Avaimen spawn tarkistamatta | 
-YBL-1 Bedroom Key | Keys | Avaimen spawn tarkistamatta | 
-YBL-1 Corridor D Storage Room Key | Keys | Avaimen spawn tarkistamatta | 
-YBL-1 Generator Room Key | Keys | Avaimen spawn tarkistamatta | 
-YBL-1 Maintenance Door Key | Keys | Avaimen spawn tarkistamatta | 
-YBL-1 Office 02 Key | Keys | Avaimen spawn tarkistamatta | 
-YBL-1 Office Key 01 | Keys | Avaimen spawn tarkistamatta | 
-YBL-1 Weapon Storage Key | Keys | Avaimen spawn tarkistamatta | 
+A102 Key | Keys | Avain – spawn tarkistamatta | 
+A103 Key | Keys | Avain – spawn tarkistamatta | 
+A208 Key | Keys | Avain – spawn tarkistamatta | 
+A210 Key | Keys | Tavarakohtainen vihje | Fort Narithin vihollisilta, mahdollisesti pomolta. Karttaruutu 142,129 on leirialue, ei varma avainspawn.
+Airport Storage Shed Key | Keys | Avain – spawn tarkistamatta | 
+Ban Khamphet House Key | Keys | Avain – spawn tarkistamatta | 
+Ban Pa Elder's House Key | Keys | Avain – spawn tarkistamatta | 
+Ban Pa Elder's Room Key | Keys | Avain – spawn tarkistamatta | 
+Ban Pa Fishing Hut Key | Keys | Avain – spawn tarkistamatta | 
+Ban Pa Warehouse Key | Keys | Avain – spawn tarkistamatta | 
+Ban Phouphienge Room Key | Keys | Avain – spawn tarkistamatta | 
+Blue Lagoon Office Storage Key | Keys | Avain – spawn tarkistamatta | 
+Blue Lagoon Restaurant Storage Key | Keys | Avain – spawn tarkistamatta | 
+Blue Lagoon Shack Key | Keys | Avain – spawn tarkistamatta | 
+C101 Key | Keys | Avain – spawn tarkistamatta | 
+C108 Key | Keys | Avain – spawn tarkistamatta | 
+Cement Factory Storage Key | Keys | Avain – spawn tarkistamatta | 
+Construction Site Storage Key | Keys | Avain – spawn tarkistamatta | 
+Dongphou Hiking Camp Cottage Key | Keys | Avain – spawn tarkistamatta | 
+Fanny Paradise Office Key | Keys | Avain – spawn tarkistamatta | 
+Fort Narith Air Traffic Control Tower Key | Keys | Avain – spawn tarkistamatta | 
+Fort Narith Dumping Ground Storage Shed Key | Keys | Avain – spawn tarkistamatta | 
+Fort Narith Garage Office Key | Keys | Avain – spawn tarkistamatta | 
+Fort Narith HQ Archive Key | Keys | Avain – spawn tarkistamatta | 
+Fort Narith HQ Reception Storage Key Card | Keys | Avain – spawn tarkistamatta | 
+Fort Narith HQ Storage Room Key | Keys | Avain – spawn tarkistamatta | 
+Fort Narith Infirmary ICU Key | Keys | Avain – spawn tarkistamatta | 
+Fort Narith Motel Makeshift Armory Key | Keys | Avain – spawn tarkistamatta | 
+Fort Narith Operations Room Key Card | Keys | Avain – spawn tarkistamatta | 
+Fort Narith Outskirts Makeshift Armory Key | Keys | Avain – spawn tarkistamatta | 
+Fort Narith Shooting Range Office Key | Keys | Avain – spawn tarkistamatta | 
+Golf Club Storage Key | Keys | Avain – spawn tarkistamatta | 
+Hangar 03 Key | Keys | Avain – spawn tarkistamatta | 
+Hidden Fields 02 Hut Key | Keys | Avain – spawn tarkistamatta | 
+Hidden Fields 03 Hut Key | Keys | Avain – spawn tarkistamatta | 
+Hotel Supply Closet Key Card | Keys | Avain – spawn tarkistamatta | 
+House by the Pond Key | Keys | Avain – spawn tarkistamatta | 
+Hunter's Paradise Makeshift Motel Armory Key | Keys | Avain – spawn tarkistamatta | 
+Hunter's Paradise Motel Room 102 Key | Keys | Avain – spawn tarkistamatta | 
+Hunter's Paradise Shooting Lines Storage Key | Keys | Avain – spawn tarkistamatta | 
+Hunter's Paradise Weapon Storage Key | Keys | Avain – spawn tarkistamatta | 
+Hunter’s Paradise Bunker Key | Keys | Avain – spawn tarkistamatta | 
+Hunter’s Paradise Motel Room 101 Key | Keys | Avain – spawn tarkistamatta | 
+Hunter’s Paradise Weapon Storage Key | Keys | Avain – spawn tarkistamatta | 
+Inthavong Farm Shed Key | Keys | Avain – spawn tarkistamatta | 
+Khamhao Rice Depot Room Key | Keys | Avain – spawn tarkistamatta | 
+Khonwan Village House Key | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa Doctor's Office Key | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa Lumberyard Maintenance Room Key | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa Marketplace Broom Closet Key | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa Marketplace Office Key | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa Marketplace Storeroom Key | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa Mayor's Mansion Room Key | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa Motel Room Key | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa Occupied Villa Bedroom Key | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa Restaurant Storage Key | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa Town Hall Finance Department Key Card | Keys | Avain – spawn tarkistamatta | 
+Kiu Vongsa UNLRA Office Key | Keys | Avain – spawn tarkistamatta | 
+LAF Radio Tower Room Key | Keys | Avain – spawn tarkistamatta | 
+Makeshift Bandit Lookout Key | Keys | Avain – spawn tarkistamatta | 
+Midnight Sapphire Employee Housing Office Key | Keys | Avain – spawn tarkistamatta | 
+Midnight Sapphire Hotel "Party Room" Key | Keys | Avain – spawn tarkistamatta | 
+Midnight Sapphire Hotel Office Key | Keys | Avain – spawn tarkistamatta | 
+Nam Thaven Doctor's Office Key | Keys | Avain – spawn tarkistamatta | 
+Nam Thaven Lumberyard Maintenance Room Key | Keys | Avain – spawn tarkistamatta | 
+Nam Thaven Marketplace Broom Closet Key | Keys | Avain – spawn tarkistamatta | 
+Nam Thaven Marketplace Office Key | Keys | Avain – spawn tarkistamatta | 
+Nam Thaven Marketplace Storeroom Key | Keys | Avain – spawn tarkistamatta | 
+Nam Thaven Motel Room Key | Keys | Avain – spawn tarkistamatta | 
+Nam Thaven Occupied Villa Bedroom Key | Keys | Avain – spawn tarkistamatta | 
+Nam Thaven Restaurant Storage Key | Keys | Avain – spawn tarkistamatta | 
+Nam Thaven Town Hall Finance Department Key Card | Keys | Avain – spawn tarkistamatta | 
+Nam Thaven UNLRA Office Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Airfield Meeting Room Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Airfield Storage Office Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Doctor's Office Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Lumberyard Maintenance Room Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Marketplace Broom Closet Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Marketplace Office Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Marketplace Storeroom Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Motel Room Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Occupied Villa Bedroom Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Restaurant Storage Key | Keys | Avain – spawn tarkistamatta | 
+Pha Lang Town Hall Finance Department Key Card | Keys | Avain – spawn tarkistamatta | 
+Pha Lang UNLRA Office Key | Keys | Avain – spawn tarkistamatta | 
+Phouarun Restaurant Attic Room Key | Keys | Avain – spawn tarkistamatta | 
+Phousai Village House Key | Keys | Avain – spawn tarkistamatta | 
+Pier Storage Key | Keys | Avain – spawn tarkistamatta | 
+PLA Shed | Keys | Avain – spawn tarkistamatta | 
+Sawmill Office Key | Keys | Avain – spawn tarkistamatta | 
+Sawmill Office Storage Room Key | Keys | Avain – spawn tarkistamatta | 
+Sawmill Storage Shed Key | Keys | Avain – spawn tarkistamatta | 
+Sawmill Toilet Key | Keys | Avain – spawn tarkistamatta | 
+SC Case | Keys | Avain – spawn tarkistamatta | 
+School Room Key | Keys | Avain – spawn tarkistamatta | 
+Siang Radio Station Room Key | Keys | Avain – spawn tarkistamatta | 
+Small Marketplace House Key | Keys | Avain – spawn tarkistamatta | 
+Sunset Chalet Cottage Key | Keys | Avain – spawn tarkistamatta | 
+Sunset Chalet Firearms Case Key | Keys | Avain – spawn tarkistamatta | 
+Tiger Bay Central Armory Card | Keys | Avain – spawn tarkistamatta | 
+Tiger Bay Outskirts Garage Key | Keys | Avain – spawn tarkistamatta | 
+Tiger Bay Trade Depot Office Key | Keys | Avain – spawn tarkistamatta | 
+Toto Hardware Storage Key | Keys | Avain – spawn tarkistamatta | 
+Turncoat's House Key | Keys | Avain – spawn tarkistamatta | 
+UNLRA Equipment Container Key | Keys | Avain – spawn tarkistamatta | 
+UNLRA HQ Office Key Card | Keys | Avain – spawn tarkistamatta | 
+UNLRA Medical Container Key | Keys | Avain – spawn tarkistamatta | 
+UNLRA Quarantine Key | Keys | Avain – spawn tarkistamatta | 
+Villa Anna Jana Key | Keys | Avain – spawn tarkistamatta | 
+Villa Elena Garage Key | Keys | Avain – spawn tarkistamatta | 
+Villa Katherine Key | Keys | Avain – spawn tarkistamatta | 
+Villa Luisa Key | Keys | Avain – spawn tarkistamatta | 
+Villa Lusia Key | Keys | Avain – spawn tarkistamatta | 
+Villa Marta Monica Garage Key | Keys | Avain – spawn tarkistamatta | 
+Villa Vongphet Room Key | Keys | Avain – spawn tarkistamatta | 
+YBL-1 Bedroom Key | Keys | Avain – spawn tarkistamatta | 
+YBL-1 Corridor D Storage Room Key | Keys | Avain – spawn tarkistamatta | 
+YBL-1 Generator Room Key | Keys | Avain – spawn tarkistamatta | 
+YBL-1 Maintenance Door Key | Keys | Avain – spawn tarkistamatta | 
+YBL-1 Office 02 Key | Keys | Avain – spawn tarkistamatta | 
+YBL-1 Office Key 01 | Keys | Avain – spawn tarkistamatta | 
+YBL-1 Weapon Storage Key | Keys | Avain – spawn tarkistamatta | 
