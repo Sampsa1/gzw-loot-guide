@@ -18,12 +18,22 @@ function openLootMap(item){
  const width=()=>160/zoom,height=()=>75/zoom;
  const visibleMarkers=[];
  function clamp(){cx=Math.max(90+width()/2,Math.min(250-width()/2,cx));cy=Math.max(110+height()/2,Math.min(185-height()/2,cy));}
- function render(){hideHover();clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);for(const m of visibleMarkers){m.node.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${1/zoom})`);}if(typeof updateDraft==="function")updateDraft();const labels=svg.querySelector(".loot-map-places");if(labels)labels.style.display=zoom>=4?"none":"";}
+ function render(){hideHover();clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);gridLayer.querySelectorAll(".loot-map-grid-minor").forEach(n=>n.style.display=zoom>=2?"":"none");for(const m of visibleMarkers){m.node.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${1/zoom})`);}if(typeof updateDraft==="function")updateDraft();const labels=svg.querySelector(".loot-map-places");if(labels)labels.style.display=zoom>=4?"none":"";}
  function el(tag,attrs){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;}
  // The terrain extends beyond the playable game grid. Keep the grid inside
  // the same game-coordinate bounds used for finds and coordinate selection.
  const grid={left:110,right:220,top:gameToMap(110,170).y,bottom:gameToMap(110,115).y};
  const gridLayer=el("g",{class:"loot-map-grid","pointer-events":"none"});svg.append(gridLayer);
+ // One game-grid cell per unit. Minor lines appear only after zooming.
+ for(let x=grid.left+1;x<grid.right;x++){
+  if(x%10===0)continue;
+  gridLayer.append(el("line",{class:"loot-map-grid-minor",x1:x,x2:x,y1:grid.top,y2:grid.bottom,stroke:"currentColor","stroke-opacity":x%5===0?".20":".12","stroke-width":x%5===0?".12":".06",style:"display:none"}));
+ }
+ for(let gy=116;gy<170;gy++){
+  if(gy%10===0)continue;
+  const y=gameToMap(110,gy).y;
+  gridLayer.append(el("line",{class:"loot-map-grid-minor",x1:grid.left,x2:grid.right,y1:y,y2:y,stroke:"currentColor","stroke-opacity":gy%5===0?".20":".12","stroke-width":gy%5===0?".12":".06",style:"display:none"}));
+ }
  for(let x=grid.left;x<=grid.right;x+=10){
   gridLayer.append(el("line",{x1:x,x2:x,y1:grid.top,y2:grid.bottom,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));
   const t=el("text",{x:x+.3,y:grid.top+1.6,"font-size":"1.1",fill:"currentColor","fill-opacity":".75"});t.textContent=x;gridLayer.append(t);
@@ -75,8 +85,8 @@ function openLootMap(item){
  const preview=el("g",{class:"loot-map-marker",style:"display:none"});const previewPin=el("path",{d:"M0 0 C-.35-.5 -1.65-1.6 -1.65-2.7 A1.65 1.65 0 1 1 1.65-2.7 C1.65-1.6 .35-.5 0 0 Z",fill:"#fff",stroke:"#20251d","stroke-width":".28"});const previewHit=el("circle",{cx:0,cy:-2.2,r:3.4,fill:"transparent","pointer-events":"all"});preview.append(previewPin,previewHit);svg.append(preview);
  function updateDraft(){if(!draft){preview.style.display="none";return;}preview.style.display="";preview.setAttribute("transform",`translate(${draft.x} ${draft.y}) scale(${1/zoom})`);coords.textContent="X: "+draft.x.toFixed(2)+" · Y: "+(285-draft.y).toFixed(2);}
  function clearDraft(){draft=null;adding=false;form.hidden=true;preview.style.display="none";addReport.setAttribute("aria-pressed","false");}
- function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();if(!m)return null;const q=p.matrixTransform(m.inverse());const game=mapToGame(q.x,q.y);return gameToMap(Math.max(110,Math.min(220,game.x)),Math.max(115,Math.min(170,game.y)));}
- addReport.onclick=()=>{if(!choices.value){message(tr("Valitse ensin tavara.","Select an item first."));return;}if(adding){clearDraft();return;}draftName=choices.value;adding=true;addReport.setAttribute("aria-pressed","true");detail.hidden=true;message(tr("Klikkaa karttaa. Voit siirtää merkkiä ennen lähettämistä.","Click the map. You can drag the marker before submitting."));};
+ function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();if(!m)return null;const q=p.matrixTransform(m.inverse());const game=mapToGame(q.x,q.y);return gameToMap(Math.max(110,Math.min(219.999,game.x)),Math.max(115.001,Math.min(170,game.y)));}
+ addReport.onclick=()=>{if(!choices.value){message(tr("Valitse ensin tavara.","Select an item first."));return;}if(adding){clearDraft();return;}draftName=choices.value;adding=true;addReport.setAttribute("aria-pressed","true");detail.hidden=true;message(tr("Zoomaa ensin ja klikkaa oikeaa karttaruutua. Voit siirtää merkkiä ennen lähettämistä. Maastokuvan kohdistus on likimääräinen.","Click the map. You can drag the marker before submitting."));};
  cancel.onclick=()=>{clearDraft();message("");};
  preview.addEventListener("pointerdown",e=>{if(!draft)return;e.preventDefault();e.stopImmediatePropagation();dragging=true;preview.setPointerCapture(e.pointerId);});
  preview.addEventListener("pointermove",e=>{if(!dragging)return;e.stopImmediatePropagation();draft=point(e);updateDraft();});
@@ -96,7 +106,7 @@ function openLootMap(item){
  const bar=document.createElement("div");bar.className="loot-map-zoom";for(const [label,action] of [["+",()=>changeZoom(zoom*2)],["−",()=>changeZoom(zoom/2)],[tr("Palauta","Reset"),()=>{cx=170;cy=147.5;zoom=1;render();}]]){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=action;bar.append(b);}const search=document.createElement("input");search.type="search";search.className="loot-map-search";search.placeholder=tr("Hae tavaraa…","Search items…");const choices=document.createElement("select");choices.className="loot-map-choices";choices.setAttribute("aria-label",tr("Valitse tavara","Select item"));const all=document.createElement("option");all.value="";all.textContent=tr("Kaikki tavarat","All items");choices.append(all);const fill=()=>{const term=search.value.trim().toLowerCase();choices.replaceChildren(all);for(const x of catalog.filter(x=>x.name.toLowerCase().includes(term)).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,1000)){const o=document.createElement("option");o.value=x.name;o.textContent=x.name;choices.append(o);}};fill();if(item&&[...choices.options].some(o=>o.value===item.name))choices.value=item.name;search.addEventListener("input",()=>{fill();if(search.value&&choices.options.length>1)choices.selectedIndex=1;loadReports();});choices.addEventListener("change",()=>{status.textContent=choices.value?tr("Valittu: ","Selected: ")+choices.value:tr("Ei valittua tavaraa","No item selected");loadReports();});const toolbar=document.createElement("div");toolbar.className="loot-map-toolbar";toolbar.append(bar,search,choices,catalogToggle,addReport);frame.before(toolbar);
  status.textContent=item?tr("Tavara: ","Item: ")+item.name+" · "+lootSource(item).text:tr("Maastokartta","Terrain map");status.classList.add('loot-map-status');
  /*reference.className="loot-map-reference";const summary=document.createElement("summary");summary.textContent=tr("Virallinen maastokuvan esikatselu","Official terrain image preview");const image=document.createElement("img");image.src="https://gzw.madfinger.games/cms/03_content_09_Map_In_Game_8e809cb7fe/03_content_09_Map_In_Game_8e809cb7fe.jpg";image.alt="MADFINGER Games Lamang map";image.loading="lazy";reference.append(summary,image);mapPanel.append(reference); */
- const disclaimer=document.createElement("p");disclaimer.className="loot-map-credit";disclaimer.textContent=tr("GZWarfare / MADFINGER Games 0.5 -maastokuva. Ei vielä varmistettuja loot-merkintöjä.","GZWarfare / MADFINGER Games 0.5 terrain. No verified loot markers yet.");
+ const disclaimer=document.createElement("p");disclaimer.className="loot-map-credit";disclaimer.textContent=tr("MADFINGER Games 0.5 -maastokuva. Ruudukon kohdistus on likimääräinen. Ilmoita pelikartan ruutu ja rakennus tai huone lisätiedoissa.","GZWarfare / MADFINGER Games 0.5 terrain. No verified loot markers yet.");
  const source=document.createElement("a");source.href="https://gzwarfare.com/karta/";source.target="_blank";source.rel="noopener noreferrer";source.textContent=tr("Vertaa: GZWarfaren maastokartta","Compare: GZWarfare terrain map");
  render();if(!mapPanel.open)mapPanel.showModal();loadReports();
 }
