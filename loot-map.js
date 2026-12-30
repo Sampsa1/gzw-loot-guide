@@ -9,13 +9,17 @@ function openLootMap(item){
  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","110 115 110 55");svg.setAttribute("role","img");svg.setAttribute("aria-label","Lamang coordinate grid");frame.append(svg);
  const terrain=document.createElementNS(ns,"image");terrain.setAttribute("href","lamang-05-terrain.webp?v=f37851f5");terrain.setAttribute("x","110");terrain.setAttribute("y","115");terrain.setAttribute("width","110");terrain.setAttribute("height","55");terrain.setAttribute("preserveAspectRatio","xMidYMid meet");terrain.classList.add("loot-map-terrain");terrain.addEventListener("error",()=>{terrain.remove();frame.classList.add("terrain-unavailable");note.textContent=tr("Maastokuva ei latautunut. Alla on vain koordinaattiruudukko – avaa vertailukartta sivun alareunasta.","Terrain image failed to load. Only the coordinate grid is shown; open the comparison map below.");});svg.append(terrain);
  let cx=165,cy=142.5,zoom=1;
- // Game grid: X east, Y north. SVG Y grows south; terrain bounds are fixed.\n const gameToMap=(x,y)=>({x,y:285-y});\n const mapToGame=(x,y)=>({x,y:285-y});\n const inMap=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)&&x>=110&&x<=220&&y>=115&&y<=170;\n const width=()=>110/zoom,height=()=>55/zoom;
+ // Game grid: X east, Y north. SVG Y grows south; terrain bounds are fixed.
+ const gameToMap=(x,y)=>({x,y:285-y});
+ const mapToGame=(x,y)=>({x,y:285-y});
+ const inMap=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)&&x>=110&&x<=220&&y>=115&&y<=170;
+ const width=()=>110/zoom,height=()=>55/zoom;
  const visibleMarkers=[];
  function clamp(){cx=Math.max(110+width()/2,Math.min(220-width()/2,cx));cy=Math.max(115+height()/2,Math.min(170-height()/2,cy));}
  function render(){hideHover();clamp();svg.setAttribute("viewBox",`${cx-width()/2} ${cy-height()/2} ${width()} ${height()}`);for(const m of visibleMarkers){m.node.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${1/zoom})`);}if(typeof updateDraft==="function")updateDraft();const labels=svg.querySelector(".loot-map-places");if(labels)labels.style.display=zoom>=4?"none":"";}
  function el(tag,attrs){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;}
  for(let x=110;x<=215;x+=10){svg.append(el("line",{x1:x,x2:x,y1:115,y2:170,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:x,y:117.2,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=x;svg.append(t);}
- for(let y=115;y<=170;y+=10){svg.append(el("line",{x1:110,x2:220,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:110.4,y:y+.5,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=285-y;svg.append(t);}
+ for(let y=120;y<=170;y+=10){svg.append(el("line",{x1:110,x2:220,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12","stroke-width":".12"}));const t=el("text",{x:110.4,y:y+.5,"font-size":"1.35",fill:"currentColor","fill-opacity":".75"});t.textContent=285-y;svg.append(t);}
  const status=document.createElement("p");status.className="loot-map-item-source";
  const placeLayer=el("g",{class:"loot-map-places","aria-hidden":"true","pointer-events":"none"});svg.append(placeLayer);
  // Place positions are shared with the admin editor.
