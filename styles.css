@@ -54,31 +54,18 @@ article.simple-item{grid-template-rows:auto 1fr}
 .progress-controls{display:flex;align-items:center;gap:.45rem;white-space:nowrap;margin:.35rem 0}.progress-controls button{min-width:2rem;min-height:2rem;padding:.2rem .5rem}.progress-controls span{font-variant-numeric:tabular-nums;min-width:3rem;text-align:center}.priority{font-weight:600}.loot-indicator{font-size:.85em}
 
 
-/* Compact, equal-height catalog cards. */
-#items{grid-auto-rows:180px;align-items:stretch}
-#items>article,#items>article.simple-item{height:180px;min-height:180px;box-sizing:border-box;padding:10px 12px;grid-template-rows:auto auto 1fr;align-self:stretch;overflow:hidden}
+
+/* Compact regular items; tracking cards retain room for controls. */
+#items{grid-auto-rows:132px;align-items:stretch}
+#items>article,#items>article.simple-item{height:132px;min-height:132px;box-sizing:border-box;padding:8px 10px;grid-template-rows:auto auto 1fr;align-self:stretch;overflow:hidden}
 #items>article>img,#items>article>.item-icon{width:48px;height:48px;grid-row:1 / span 2}
+#items>article.simple-item{grid-template-rows:minmax(48px,auto) auto 1fr}
 #items>article h2{margin-bottom:4px}
-#items>article .item-body{margin-top:5px;overflow:hidden}
-#items>article .item-body p{margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#items>article .progress-controls{position:absolute;right:10px;bottom:7px;margin:0;background:var(--panel)}
-#items>article .progress-controls button{min-width:28px;min-height:26px;padding:2px 6px}
-#items>article:has(.progress-controls) .item-body{padding-bottom:30px}
-#items>article:has(.progress-controls) .item-body .loot-indicator{display:none}
-
-/* Dense equal tiles: keep only enough room for visible card information. */
-#items{grid-auto-rows:145px}
-#items>article,#items>article.simple-item{height:145px;min-height:145px;padding:8px 10px}
-#items>article .item-body{margin-top:3px}
-#items>article .item-body p{margin-bottom:2px;line-height:1.2}
-#items>article:has(.progress-controls) .item-body{padding-bottom:0}
-#items>article:has(.progress-controls) .item-body .loot-indicator{display:none}
-#items>article .progress-controls{bottom:4px;right:8px;gap:4px}
-#items>article .progress-controls button{min-height:22px;min-width:24px;padding:0 4px;line-height:1}
-
-/* Reserve a separate footer for quest quantity controls. */
-#items{grid-auto-rows:160px}
-#items>article,#items>article.simple-item{height:160px;min-height:160px}
-#items>article:has(.progress-controls) .item-body{padding-bottom:28px;overflow:hidden}
+#items>article .item-body{margin-top:3px;overflow:hidden}
+#items>article .item-body p{margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+#items>article:has(.progress-controls){height:160px;min-height:160px}
+#items{grid-auto-rows:auto}
+#items>article:has(.progress-controls) .item-body{padding-bottom:28px}
 #items>article:has(.progress-controls) .item-body .meta{display:none}
-#items>article .progress-controls{bottom:7px;right:10px;z-index:1}
+#items>article .progress-controls{position:absolute;bottom:7px;right:10px;z-index:1;margin:0;background:var(--panel)}
+#items>article .progress-controls button{min-height:22px;min-width:24px;padding:0 4px;line-height:1}
